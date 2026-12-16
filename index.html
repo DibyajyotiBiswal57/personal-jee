@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171923">
+<meta name="description" content="JEE OS — a minimal, offline-friendly study companion.">
+<title>JEE OS — Study. Focus. Repeat.</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#171923;--panel:#202331;--panel2:#282c3d;--text:#f2f2f8;--muted:#a9aec1;--line:#34394c;--accent:#a99aff;--accent2:#7866d8;--good:#65d6a3;--warn:#f3c879;--danger:#f18b9a;--shadow:0 16px 48px #0003;font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root[data-theme="light"]{color-scheme:light;--bg:#f2f3f8;--panel:#fff;--panel2:#e9eaf2;--text:#242638;--muted:#666b80;--line:#dfe1eb;--accent:#705bd0;--accent2:#604ac2;--good:#16865d;--warn:#a66b08;--danger:#bd4055;--shadow:0 14px 40px #34375a16}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{padding-bottom:env(safe-area-inset-bottom)}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:11px;align-items:center;padding:0 9px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#9c8aff,#6652ca);display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}.brand strong{font-size:17px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px}.nav{display:grid;gap:5px}.nav button,.mobile-nav button{border:0;background:transparent;border-radius:11px;padding:11px 12px;text-align:left;color:var(--muted);display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover,.mobile-nav button.active{background:var(--panel2);color:var(--text)}.nav .ico{width:21px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;color:var(--muted);font-size:12px;padding:8px 10px}.main{min-width:0;padding:28px clamp(16px,3vw,42px) 48px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.eyebrow{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1.1px}.topbar h1{font-size:clamp(25px,4vw,34px);margin:3px 0 0;letter-spacing:-1px}.top-actions{display:flex;gap:8px;align-items:center}.icon-btn,.btn,.select{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:9px 12px}.icon-btn{width:42px;height:42px;display:grid;place-items:center}.btn.primary{background:var(--accent2);border-color:var(--accent2);color:white}.btn.subtle{background:var(--panel2)}.btn.danger{color:var(--danger)}.btn:disabled{opacity:.5;cursor:not-allowed}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(120deg,#28243e,#242a3d);border:1px solid #45405e;border-radius:20px;padding:25px;color:#f7f5ff;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}.hero p{margin:5px 0 0;color:#c6c1dd}.hero .time{font-size:clamp(32px,6vw,54px);font-weight:700;letter-spacing:-2px;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px;margin-top:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0;box-shadow:var(--shadow)}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.span-12{grid-column:span 12}.card h2,.card h3{margin:0 0 12px}.card h2{font-size:17px}.card h3{font-size:14px;color:var(--muted);font-weight:600}.muted{color:var(--muted)}.big-stat{font-size:30px;font-weight:750;letter-spacing:-1px}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.quick{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:left;min-height:92px}.quick b{display:block;font-size:14px;margin-top:8px}.quick span{font-size:21px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.timer-face{text-align:center;padding:24px 10px}.timer-value{font-size:clamp(48px,10vw,82px);font-weight:750;letter-spacing:-3px;font-variant-numeric:tabular-nums}.timer-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}.field{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 11px;min-width:0}.field.small{width:90px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}.tab{border:1px solid var(--line);background:var(--panel2);padding:8px 12px;border-radius:10px;color:var(--muted)}.tab.active{background:var(--accent2);color:white;border-color:var(--accent2)}.tool-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}.canvas-wrap{height:min(68vh,720px);min-height:380px;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#f8f8fb;position:relative;touch-action:none}.canvas-wrap canvas{display:block;touch-action:none;cursor:crosshair}.canvas-tools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.canvas-tools .btn{padding:8px 10px}.canvas-side{display:grid;align-content:start;gap:12px}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:26px;height:26px;border:2px solid #8885;border-radius:50%;padding:0}.swatch.active{outline:2px solid var(--accent);outline-offset:2px}.calc{max-width:440px;margin:auto}.calc-display{width:100%;min-height:105px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px;text-align:right;font-size:29px;overflow-wrap:anywhere}.calc-history{font-size:12px;color:var(--muted);min-height:18px}.keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.keypad button{min-height:53px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;font-size:16px}.keypad button.op{color:var(--accent)}.keypad button.equal{background:var(--accent2);color:white}.periodic{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;overflow-x:auto;padding-bottom:8px}.element{border:1px solid var(--line);background:var(--panel2);border-radius:7px;min-width:34px;min-height:53px;padding:4px 2px;text-align:center;display:flex;flex-direction:column;justify-content:center}.element strong{font-size:15px}.element small{font-size:9px;color:var(--muted)}.element.active{outline:2px solid var(--accent);background:var(--accent2);color:white}.element.active small{color:#eee}.element.empty{visibility:hidden}.element-detail{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:13px}.element-props{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin-top:13px}.prop{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}.prop b{display:block;font-size:14px;overflow-wrap:anywhere}.prop small{color:var(--muted);font-size:10px}.orbital-line{font-family:ui-monospace,monospace;font-size:12px;line-height:1.8;overflow-wrap:anywhere}.orbital-boxes{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.orbital-box{border:1px solid var(--line);border-radius:5px;min-width:25px;height:29px;display:grid;place-items:center;font-size:13px}.formula-meta{font-size:11px;color:var(--muted);margin-top:5px}.formula-list{display:grid;gap:9px}.formula{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px}.formula .eq{font-family:Georgia,serif;font-size:19px;margin:6px 0}.search{width:min(100%,420px)}.stat-bars{display:grid;gap:12px}.bar-row{display:grid;grid-template-columns:75px 1fr 52px;gap:10px;align-items:center;font-size:13px}.bar{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden}.bar i{height:100%;display:block;background:var(--accent2);border-radius:99px}.notice{padding:12px 14px;border-radius:11px;background:var(--panel2);color:var(--muted);font-size:13px}.status{font-size:12px;color:var(--muted)}.status.good{color:var(--good)}.status.bad{color:var(--danger)}.modal-backdrop{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:18px;z-index:30}.modal-backdrop.open{display:grid}.modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(100%,510px);box-shadow:var(--shadow)}.modal h2{margin-top:0}.modal label{display:grid;gap:5px;font-size:13px;color:var(--muted);margin:12px 0}.modal input{width:100%}.mobile-nav{display:none}.footer-note{font-size:12px;color:var(--muted);margin-top:20px}.hidden{display:none!important}
+@media(max-width:850px){.app{display:block}.sidebar{display:none}.main{padding:20px 15px 90px}.mobile-nav{display:flex;position:fixed;z-index:20;bottom:0;left:0;right:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);justify-content:space-around}.mobile-nav button{display:grid;justify-items:center;gap:2px;padding:7px 9px;font-size:10px;min-width:0}.mobile-nav .ico{font-size:19px}.span-8,.span-6,.span-4{grid-column:span 12}.tool-layout{grid-template-columns:1fr}.canvas-side{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:20px}.hero .time{font-size:34px}}
+@media(max-width:480px){.topbar h1{font-size:25px}.top-actions .label-hide{display:none}.hero{align-items:flex-start;flex-direction:column}.canvas-side{grid-template-columns:1fr}.periodic{grid-template-columns:repeat(18,36px)}.timer-value{font-size:55px}}
+@media(hover:none){button{ -webkit-tap-highlight-color:transparent}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">J</div><div><strong>JEE OS</strong><small>Study. Focus. Repeat.</small></div></div>
+  <nav class="nav" id="sideNav"></nav>
+  <div class="side-bottom">Minimal study companion<br><span id="offlineState">Checking connection…</span></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow" id="dateLine">YOUR STUDY SPACE</div><h1 id="pageTitle">Dashboard</h1></div>
+    <div class="top-actions"><button class="icon-btn" id="themeToggle" title="Toggle appearance">◐</button><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button></div>
+  </header>
+
+  <section class="page active" id="page-dashboard">
+    <div class="hero"><div><div class="eyebrow" style="color:#c9c2ee">YOUR PERSONAL STUDY SPACE</div><h2 style="font-size:clamp(22px,4vw,30px);margin:7px 0 0">Ready when you are.</h2><p>Open a tool and get straight to work.</p></div><div class="time" id="liveClock">--:--</div></div>
+    <div class="grid">
+      <div class="card span-8"><div class="row between"><h2>Quick launch</h2><span class="muted" style="font-size:12px">No setup required</span></div><div class="quick-grid">
+        <button class="quick" data-go="timer"><span>⏱</span><b>Focus timer</b></button><button class="quick" data-go="rough"><span>✎</span><b>Rough pad</b></button><button class="quick" data-go="calculator"><span>∑</span><b>Calculator</b></button><button class="quick" data-go="periodic"><span>⚛</span><b>Periodic table</b></button>
+      </div></div>
+      <div class="card span-4"><h2>Today's focus</h2><div class="big-stat" id="todayFocus">0m</div><div class="muted">Tracked automatically while the focus timer runs.</div><div style="height:12px"></div><div class="row between"><span class="muted">Sessions today</span><strong id="todaySessions">0</strong></div></div>
+      <div class="card span-6"><h2>Study tools</h2><div class="quick-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="quick" data-go="formulas"><span>π</span><b>Formula reference</b></button><button class="quick" data-go="focus"><span>⛶</span><b>Deep focus</b></button></div></div>
+      <div class="card span-6"><h2>Consistency</h2><div class="big-stat" id="streak">0 days</div><div class="muted">Consecutive days with at least one completed focus session.</div><div class="row between" style="margin-top:16px"><span class="muted">This week</span><strong id="weekFocus">0m</strong></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-timer">
+    <div class="grid">
+      <div class="card span-8">
+        <div class="tabs"><button class="tab active" data-timermode="pomodoro">Pomodoro</button><button class="tab" data-timermode="stopwatch">Stopwatch</button></div>
+        <div class="timer-face"><div class="eyebrow" id="timerLabel">FOCUS SESSION</div><div class="timer-value" id="timerValue">25:00</div><div class="muted" id="timerSub">Ready when you are. Pick a duration or use Pomodoro.</div>
+          <div class="timer-controls"><button class="btn primary" id="timerStart">Start focus</button><button class="btn" id="timerReset">Reset</button><button class="btn subtle" id="timerSkip">Skip break</button></div>
+        </div>
+        <div class="notice" style="margin-top:8px"><strong>Quick start</strong><div class="row" style="margin-top:9px"><button class="btn subtle timer-preset" data-preset="15">15 min</button><button class="btn subtle timer-preset" data-preset="25">25 min</button><button class="btn subtle timer-preset" data-preset="45">45 min</button><button class="btn subtle timer-preset" data-preset="60">60 min</button></div></div>
+        <div class="card" style="margin-top:12px;box-shadow:none"><h3>Set a custom timer</h3><div class="row"><label class="muted">Hours<input class="field small" id="timerHours" type="number" min="0" max="23" value="0"></label><label class="muted">Minutes<input class="field small" id="timerMinutes" type="number" min="0" max="59" value="25"></label><label class="muted">Seconds<input class="field small" id="timerSeconds" type="number" min="0" max="59" value="0"></label><button class="btn primary" id="applyTimerTime">Set time</button></div><p class="status">Your custom duration is separate from the Pomodoro focus and break settings.</p></div>
+      </div>
+      <div class="card span-4"><h2>Timer settings</h2><label class="muted">Focus minutes<br><input class="field small" id="focusMins" type="number" min="1" max="180" value="25"></label><label class="muted">Short break minutes<br><input class="field small" id="breakMins" type="number" min="1" max="60" value="5"></label><label class="muted">Long break minutes<br><input class="field small" id="longMins" type="number" min="1" max="90" value="15"></label><label class="row"><input id="timerSound" type="checkbox" checked> Play sound at completion</label><div class="notice">Focus time is counted automatically only while a focus session is running.</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-rough">
+    <div class="canvas-tools">
+      <button class="btn primary" id="penTool">✎ Pen</button><button class="btn" id="eraserTool">◩ Eraser</button><button class="btn" id="textTool">T Text</button><button class="btn" id="undoTool">↶ Undo</button><button class="btn" id="redoTool">↷ Redo</button><button class="btn" id="clearTool">Clear</button><button class="btn" id="exportPad">Export PNG</button>
+    </div>
+    <div class="tool-layout">
+      <div class="canvas-wrap" id="canvasWrap"><canvas id="roughCanvas" width="3000" height="2200"></canvas></div>
+      <div class="canvas-side">
+        <div class="card"><h3>Pen colour</h3><div class="swatches" id="swatches"></div><h3 style="margin-top:15px">Stroke width</h3><input id="penWidth" type="range" min="1" max="28" value="4" style="width:100%"><div class="row between muted"><span>Fine</span><span>Thick</span></div></div>
+        <div class="card"><h3>Workspace</h3><div class="muted" style="font-size:13px">Draw with Apple Pencil or your finger. Use two fingers to pan and pinch to zoom. Text boxes can be placed anywhere.</div><div style="height:10px"></div><button class="btn" id="resetView" style="width:100%">Reset view</button><div style="height:8px"></div><button class="btn" id="savePad" style="width:100%">Save now</button><div class="status" id="padStatus">Autosave enabled</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-calculator">
+    <div class="card calc"><div class="row between"><h2>Scientific calculator</h2><select class="field" id="angleMode"><option value="DEG">DEG</option><option value="RAD">RAD</option></select></div><div class="calc-display"><div class="calc-history" id="calcHistory"></div><div id="calcDisplay">0</div></div><div class="keypad" id="keypad"></div><p class="muted" style="font-size:12px">Use × for multiplication, ÷ for division. Keyboard input is supported.</p></div>
+  </section>
+
+  <section class="page" id="page-periodic">
+    <div class="row between" style="margin-bottom:13px"><input class="field search" id="elementSearch" placeholder="Search element, symbol or atomic number…"><span class="muted" id="elementCount">118 elements</span></div>
+    <div class="periodic" id="periodicGrid"></div>
+    <article class="formula" style="margin-top:12px"><b>Periodic-trend quick guide</b><div class="element-props">
+      <div class="prop"><b>Atomic / ionic size</b><small>Generally increases down a group and decreases left → right across a period. Cations are smaller than their parent atoms; anions are larger.</small></div>
+      <div class="prop"><b>1st ionization enthalpy</b><small>Generally decreases down a group and increases across a period. Remember the Be/B and N/O-type subshell exceptions.</small></div>
+      <div class="prop"><b>Electron-gain enthalpy</b><small>Often becomes more negative across a period, but has important exceptions; Cl is more negative than F.</small></div>
+      <div class="prop"><b>Electronegativity</b><small>Generally increases across a period and decreases down a group; fluorine is the highest on the Pauling scale.</small></div>
+      <div class="prop"><b>Metallic character</b><small>Generally increases down a group and towards the left of the periodic table.</small></div>
+      <div class="prop"><b>Shielding effect</b><small>Generally increases down a group as additional inner shells are occupied; d and f electrons shield imperfectly.</small></div>
+    </div><div class="muted" style="font-size:11px;margin-top:8px">These are broad trends, not exception-free laws. Compare species with the same charge and coordination when using radius data.</div></article>
+    <div class="element-detail" id="elementDetail"><span class="muted">Select an element to view its properties.</span></div>
+  </section>
+
+  <section class="page" id="page-formulas">
+    <div class="row between" style="margin-bottom:14px"><input class="field search" id="formulaSearch" placeholder="Search formulas or concepts…"><select class="field" id="formulaSubject"><option value="All">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select><select class="field" id="formulaChapter"><option value="All">All chapters</option></select></div>
+    <div class="formula-list" id="formulaList"></div>
+    <p class="footer-note">Chapter filters are a navigation aid; formula coverage is not an official syllabus checklist. Check the latest NTA/JEE Advanced syllabus and your coaching material. Conditions and sign conventions matter—read each note before applying a relation.</p>
+  </section>
+
+  <section class="page" id="page-analytics">
+    <div class="grid">
+      <div class="card span-4"><h2>Today</h2><div class="big-stat" id="analyticsToday">0m</div><span class="muted">Focus time</span></div>
+      <div class="card span-4"><h2>This week</h2><div class="big-stat" id="analyticsWeek">0m</div><span class="muted">Focus time</span></div>
+      <div class="card span-4"><h2>All time</h2><div class="big-stat" id="analyticsAll">0h</div><span class="muted">Focus time</span></div>
+      <div class="card span-12"><h2>Last 7 days</h2><div class="stat-bars" id="weeklyBars"></div></div>
+      <div class="card span-12"><h2>Sessions</h2><div class="muted" id="sessionCount">No completed sessions yet.</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-focus">
+    <div class="card" style="min-height:65vh;display:grid;place-items:center;text-align:center">
+      <div style="width:min(100%,650px)"><div class="eyebrow">DEEP FOCUS</div><div class="timer-value" id="focusBigTimer">25:00</div><p class="muted" id="deepFocusStatus">Choose how long you want to focus. No breaks or cycle switching.</p><div class="timer-controls"><button class="btn primary" id="focusStart">Start focus</button><button class="btn" id="focusReset">Reset</button><button class="btn" id="exitFocus">Exit focus</button><button class="btn" id="fullscreenBtn">⛶ Fullscreen</button></div>
+      <div class="card" style="margin-top:22px;text-align:left;box-shadow:none"><h3>Set deep-focus duration</h3><p class="muted">This is independent of your Pomodoro focus and break lengths.</p><div class="row"><label class="muted">Hours<input class="field small" id="deepHours" type="number" min="0" max="23" value="0"></label><label class="muted">Minutes<input class="field small" id="deepMinutes" type="number" min="0" max="59" value="25"></label><label class="muted">Seconds<input class="field small" id="deepSeconds" type="number" min="0" max="59" value="0"></label><button class="btn primary" id="applyDeepTime">Set duration</button></div><div class="row" style="margin-top:12px"><button class="btn subtle deep-preset" data-preset="30">30 min</button><button class="btn subtle deep-preset" data-preset="60">1 hour</button><button class="btn subtle deep-preset" data-preset="90">1.5 hours</button><button class="btn subtle deep-preset" data-preset="120">2 hours</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-settings">
+    <div class="grid">
+      <div class="card span-6"><h2>Appearance</h2><select class="field" id="themeSelect" style="width:100%"><option value="system">Follow system</option><option value="dark">Dark</option><option value="light">Light</option></select><p class="muted">System appearance is the default.</p></div>
+      <div class="card span-6"><h2>Local backup</h2><p class="muted">Export your local settings, statistics and rough pad, or restore a previous backup.</p><div class="row"><button class="btn primary" id="backupExport">Export backup</button><label class="btn" for="backupImport" style="cursor:pointer">Import backup</label><input class="hidden" id="backupImport" type="file" accept="application/json"></div></div>
+      <div class="card span-12"><div class="row between"><div><h2>Automatic GitHub sync</h2><p class="muted">Sync supported app data to a private GitHub repository.</p></div><span class="status" id="syncStatus">Not connected</span></div><div class="notice">A fine-grained personal access token with Contents read/write permission is needed. The token is held in memory only and must be entered again after a page reload. Use a private repository. Do not share your token.</div><div class="grid" style="margin-top:12px"><div class="span-6"><label class="muted">GitHub username / organization<input class="field" id="ghOwner" placeholder="your-username" style="width:100%"></label></div><div class="span-6"><label class="muted">Repository name<input class="field" id="ghRepo" placeholder="jee-os-data" style="width:100%"></label></div><div class="span-6"><label class="muted">Branch<input class="field" id="ghBranch" value="main" style="width:100%"></label></div><div class="span-6"><label class="muted">Data file path<input class="field" id="ghPath" value="jee-os-data.json" style="width:100%"></label></div><div class="span-12"><label class="muted">Fine-grained GitHub token<input class="field" id="ghToken" type="password" autocomplete="off" placeholder="Paste token (kept in memory only)" style="width:100%"></label></div></div><div class="row"><button class="btn primary" id="connectGithub">Connect & enable auto-sync</button><button class="btn" id="syncNow">Sync now</button><button class="btn danger" id="disconnectGithub">Disconnect</button></div><p class="muted" style="font-size:12px">Auto-sync is debounced after local changes. Sync requires an internet connection and an active token session. Focus sessions are merged across devices; if the Rough Pad is edited on two devices before syncing, the most recently synced canvas wins.</p></div>
+      <div class="card span-12"><h2>About & privacy</h2><p class="muted">JEE OS stores data locally in this browser. GitHub sync is optional and sends the app's supported data to the repository you configure. No account or external analytics service is included.</p><button class="btn" id="clearData">Clear all local data</button></div>
+    </div>
+  </section>
+  <p class="footer-note">JEE OS · Built for focus, not administration.</p>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav"></nav>
+
+<div class="modal-backdrop" id="textModal"><div class="modal"><div class="row between"><h2>Add text to rough pad</h2><button class="icon-btn" id="closeText">×</button></div><label>Text<input class="field" id="padText" placeholder="Write a note or equation"></label><label>Font size<input class="field" id="padTextSize" type="number" min="12" max="120" value="36"></label><div class="row"><button class="btn primary" id="placeText">Place on canvas</button><button class="btn" id="cancelText">Cancel</button></div></div></div>
+<div class="modal-backdrop" id="settingsModal"><div class="modal"><div class="row between"><h2>Quick settings</h2><button class="icon-btn" id="closeSettings">×</button></div><p class="muted">Appearance and backups are available in Settings.</p><button class="btn primary" id="goSettings">Open settings</button></div></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NAV=[["dashboard","⌂","Dashboard"],["timer","◷","Timer"],["rough","✎","Rough Pad"],["calculator","∑","Calculator"],["periodic","⚛","Periodic Table"],["formulas","π","Formulas"],["analytics","▥","Analytics"],["focus","⛶","Deep Focus"]];
+const TITLES={dashboard:"Dashboard",timer:"Pomodoro & Stopwatch",rough:"Infinite Rough Pad",calculator:"Scientific Calculator",periodic:"Periodic Table",formulas:"Formula Reference",analytics:"Study Analytics",focus:"Deep Focus",settings:"Settings"};
+let currentPage="dashboard";
+function navBuild(){for(const id of ["sideNav","mobileNav"]){const el=$("#"+id);el.innerHTML=NAV.map(([key,ico,name])=>`<button data-page="${key}" class="${key===currentPage?"active":""}"><span class="ico">${ico}</span><span>${name}</span></button>`).join("")+(id==="sideNav"?'<button data-page="settings"><span class="ico">⚙</span><span>Settings</span></button>':'<button data-page="settings"><span class="ico">⚙</span><span>Settings</span></button>')}}
+function go(page){currentPage=page;$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageTitle").textContent=TITLES[page]||page;window.scrollTo(0,0);if(page==="rough")resizePadView();if(page==="analytics")renderAnalytics()}
+navBuild();document.addEventListener("click",e=>{const b=e.target.closest("[data-page],[data-go]");if(b){go(b.dataset.page||b.dataset.go)}});
+$("#dateLine").textContent=new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(new Date()).toUpperCase();
+function clock(){const d=new Date();$("#liveClock").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}clock();setInterval(clock,1000);
+
+// Theme
+const themePref=localStorage.getItem("jee-theme")||"system";
+function applyTheme(v){localStorage.setItem("jee-theme",v);const actual=v==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):v;document.documentElement.dataset.theme=actual;$("#themeSelect").value=v}
+applyTheme(themePref);$("#themeSelect").value=themePref;$("#themeSelect").addEventListener("change",e=>{applyTheme(e.target.value);markLocalChange();scheduleSync()});$("#themeToggle").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");matchMedia("(prefers-color-scheme: light)").addEventListener?.("change",()=>{if((localStorage.getItem("jee-theme")||"system")==="system")applyTheme("system")});
+$("#settingsBtn").onclick=()=>go("settings");$("#goSettings").onclick=()=>{$("#settingsModal").classList.remove("open");go("settings")};$("#closeSettings").onclick=()=>$("#settingsModal").classList.remove("open");
+
+// IndexedDB storage
+const DB_NAME="jee-os-db",DB_VERSION=1;let db;
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains("data"))d.createObjectStore("data")};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function dbGet(key){const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction("data").objectStore("data").get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function dbSet(key,val){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction("data","readwrite");tx.objectStore("data").put(val,key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function dbDelAll(){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction("data","readwrite");tx.objectStore("data").clear();tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+let sessions=JSON.parse(localStorage.getItem("jee-sessions")||"[]");
+function markLocalChange(){localStorage.setItem("jee-local-updated",new Date().toISOString())}
+function saveSessions(){localStorage.setItem("jee-sessions",JSON.stringify(sessions));markLocalChange();refreshStats();scheduleSync()}
+function dayKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function minsFor(date){return sessions.filter(s=>s.day===date).reduce((a,s)=>a+s.seconds,0)/60}
+function fmtMins(m){m=Math.round(m);return m<60?`${m}m`:`${Math.floor(m/60)}h ${m%60}m`}
+function refreshStats(){const today=dayKey(),todayS=sessions.filter(s=>s.day===today);$("#todayFocus").textContent=fmtMins(minsFor(today));$("#todaySessions").textContent=todayS.length;let week=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);week+=minsFor(dayKey(d))}$("#weekFocus").textContent=fmtMins(week);let streak=0;for(let i=0;i<365;i++){const d=new Date();d.setDate(d.getDate()-i);if(minsFor(dayKey(d))>0)streak++;else if(i>0)break}$("#streak").textContent=streak+" days";$("#analyticsToday").textContent=fmtMins(minsFor(today));$("#analyticsWeek").textContent=fmtMins(week);$("#analyticsAll").textContent=fmtMins(sessions.reduce((a,s)=>a+s.seconds,0)/60/60)+"h";$("#sessionCount").textContent=`${sessions.length} completed focus session${sessions.length===1?"":"s"}.`}
+refreshStats();
+
+// Timer
+let timerMode="pomodoro",timerState="idle",timerKind="focus",remaining=25*60,elapsed=0,lastTick=0,interval=null,focusStartedAt=null,deepFocusDuration=25*60,deepFocusActive=false;
+function settingsMins(id,def){const n=Number($(id).value);return Number.isFinite(n)&&n>0?Math.min(180,n):def}
+function durationFor(kind){return (kind==="focus"?settingsMins("#focusMins",25):kind==="short"?settingsMins("#breakMins",5):settingsMins("#longMins",15))*60}
+function timeText(sec){sec=Math.max(0,Math.floor(sec));return `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`}
+function renderTimer(){const val=timerMode==="stopwatch"?timeText(elapsed):timeText(remaining);$("#timerValue").textContent=val;$("#focusBigTimer").textContent=val;$("#timerLabel").textContent=timerMode==="stopwatch"?"STOPWATCH":timerKind==="focus"?"FOCUS SESSION":timerKind==="short"?"SHORT BREAK":"LONG BREAK";$("#timerSub").textContent=timerState==="running"?"Session in progress":timerState==="paused"?"Paused":"Ready when you are";$("#timerStart").textContent=timerState==="running"?"Pause":timerState==="paused"?"Resume":timerMode==="stopwatch"?"Start stopwatch":"Start focus";$("#focusStart").textContent=timerState==="running"?"Pause":timerState==="paused"?"Resume":"Start deep focus";$("#deepFocusStatus").textContent=timerState==="running"?"Deep focus is running. Stay with one task.":timerState==="paused"?"Paused. Resume whenever you're ready.":"Choose a duration, then start. No Pomodoro breaks or automatic cycle switching."}
+function beep(){if(!$("#timerSound").checked)return;try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5)}catch{}}
+function finishFocus(){if(timerKind==="focus"&&focusStartedAt){const seconds=Math.max(1,Math.round((Date.now()-focusStartedAt)/1000));sessions.push({day:dayKey(),seconds,at:Date.now()});saveSessions();focusStartedAt=null}beep();if(timerKind==="focus"){timerKind="short";remaining=durationFor("short")}else{timerKind="focus";remaining=durationFor("focus")}timerState="idle";renderTimer()}
+function tick(){if(timerState!=="running")return;const now=Date.now();if(timerMode==="stopwatch"){elapsed+=Math.max(0,(now-lastTick)/1000);lastTick=now}else{const delta=Math.max(0,(now-lastTick)/1000);remaining-=delta;lastTick=now;if(remaining<=0){remaining=0;if(timerKind==="focus"&&focusStartedAt){sessions.push({day:dayKey(),seconds:Math.max(1,Math.round((Date.now()-focusStartedAt)/1000)),at:Date.now()});saveSessions();focusStartedAt=null}beep();timerState="idle";if(deepFocusActive){deepFocusActive=false}else{timerKind=timerKind==="focus"?"short":"focus";remaining=durationFor(timerKind)}}}renderTimer()}
+function startTimer(){if(timerState==="running"){timerState="paused";if(timerKind==="focus"&&focusStartedAt){sessions.push({day:dayKey(),seconds:Math.max(1,Math.round((Date.now()-focusStartedAt)/1000)),at:Date.now()});saveSessions();focusStartedAt=null}}else{if(timerState==="idle"&&timerKind==="focus")focusStartedAt=Date.now();else if(timerState==="paused"&&timerKind==="focus")focusStartedAt=Date.now();timerState="running";lastTick=Date.now();clearInterval(interval);interval=setInterval(tick,250)}renderTimer()}
+function readDuration(prefix){const h=Math.max(0,Math.min(23,Number($("#"+prefix+"Hours").value)||0)),m=Math.max(0,Math.min(59,Number($("#"+prefix+"Minutes").value)||0)),s=Math.max(0,Math.min(59,Number($("#"+prefix+"Seconds").value)||0));return h*3600+m*60+s}
+function applyCustomDuration(prefix,deep=false){const seconds=readDuration(prefix);if(seconds<1){alert("Set a duration of at least one second.");return}if(timerState==="running"){alert("Pause the timer before changing its duration.");return}timerMode="pomodoro";timerKind="focus";remaining=seconds;elapsed=0;timerState="idle";focusStartedAt=null;deepFocusActive=deep;clearInterval(interval);$$('[data-timermode]').forEach(b=>b.classList.toggle('active',b.dataset.timermode==="pomodoro"));renderTimer()}
+function setPreset(minutes,deep=false){if(deep){deepFocusDuration=minutes*60;$("#deepHours").value=Math.floor(minutes/60);$("#deepMinutes").value=minutes%60;$("#deepSeconds").value=0;applyCustomDuration("deep",true)}else{$("#timerHours").value=0;$("#timerMinutes").value=minutes;$("#timerSeconds").value=0;applyCustomDuration("timer",false)}}
+function resetTimer(){clearInterval(interval);timerState="idle";timerKind="focus";remaining=deepFocusActive?deepFocusDuration:durationFor("focus");elapsed=0;focusStartedAt=null;renderTimer()}
+$("#timerStart").onclick=()=>{deepFocusActive=false;startTimer()};$("#focusStart").onclick=()=>{deepFocusActive=true;startTimer()};$("#timerReset").onclick=resetTimer;$("#focusReset").onclick=resetTimer;$("#applyTimerTime").onclick=()=>applyCustomDuration("timer",false);$("#applyDeepTime").onclick=()=>{deepFocusDuration=readDuration("deep");applyCustomDuration("deep",true)};$$('.timer-preset').forEach(b=>b.onclick=()=>setPreset(Number(b.dataset.preset),false));$$('.deep-preset').forEach(b=>b.onclick=()=>setPreset(Number(b.dataset.preset),true));$("#timerSkip").onclick=()=>{if(timerKind==="focus"&&focusStartedAt){sessions.push({day:dayKey(),seconds:Math.max(1,Math.round((Date.now()-focusStartedAt)/1000)),at:Date.now()});saveSessions();focusStartedAt=null}timerKind=timerKind==="focus"?"short":"focus";remaining=durationFor(timerKind);timerState="idle";renderTimer()};
+$$("[data-timermode]").forEach(b=>b.onclick=()=>{timerMode=b.dataset.timermode;$$("[data-timermode]").forEach(x=>x.classList.toggle("active",x===b));resetTimer();renderTimer()});
+["#focusMins","#breakMins","#longMins"].forEach(id=>$(id).addEventListener("change",()=>{if(timerState==="idle"&&timerKind==="focus"&&!deepFocusActive)remaining=durationFor("focus");renderTimer()}));renderTimer();
+$("#exitFocus").onclick=()=>go("dashboard");$("#fullscreenBtn").onclick=()=>{const el=$("#page-focus .card");if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
+
+// Rough pad canvas
+const canvas=$("#roughCanvas"),ctx=canvas.getContext("2d",{willReadFrequently:false}),wrap=$("#canvasWrap");
+let tool="pen",penColor="#20202b",penWidth=4,drawing=false,lastPt=null,history=[],redoStack=[],savedImage=null,view={x:0,y:0,scale:.42},pointers=new Map(),gesture=null;
+ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+function snapshot(){try{history.push(ctx.getImageData(0,0,canvas.width,canvas.height));if(history.length>12)history.shift();redoStack=[]}catch{}}
+function setCanvasView(){canvas.style.width=canvas.width*view.scale+"px";canvas.style.height=canvas.height*view.scale+"px";canvas.style.position="absolute";canvas.style.left=view.x+"px";canvas.style.top=view.y+"px";canvas.style.maxWidth="none";canvas.style.maxHeight="none"}
+function resizePadView(){if(!view.initialized){view.x=20;view.y=20;view.scale=Math.min((wrap.clientWidth-40)/canvas.width,(wrap.clientHeight-40)/canvas.height,.5);view.initialized=true}setCanvasView()}
+new ResizeObserver(()=>{if($("#page-rough").classList.contains("active"))resizePadView()}).observe(wrap);
+function point(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+function saveSnapshot(){snapshot()}
+function pointerDown(e){e.preventDefault();pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(pointers.size>=2){drawing=false;gesture={kind:"pan",start:[...pointers.values()],view:{...view},dist:distance([...pointers.values()])};return}if(tool==="text"){openTextModal();return}saveSnapshot();drawing=true;lastPt=point(e);ctx.beginPath();ctx.moveTo(lastPt.x,lastPt.y);ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=tool==="eraser"?"#ffffff":penColor;ctx.lineWidth=tool==="eraser"?penWidth*4:penWidth;ctx.globalCompositeOperation="source-over"}
+function distance(a){return a.length<2?1:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+function pointerMove(e){if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(gesture&&pointers.size>=2){const pts=[...pointers.values()],mid={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2},startMid={x:(gesture.start[0].x+gesture.start[1].x)/2,y:(gesture.start[0].y+gesture.start[1].y)/2};view.scale=Math.max(.12,Math.min(1.5,gesture.view.scale*distance(pts)/gesture.dist));view.x=gesture.view.x+(mid.x-startMid.x);view.y=gesture.view.y+(mid.y-startMid.y);setCanvasView();return}if(!drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();lastPt=p}
+function pointerUp(e){pointers.delete(e.pointerId);if(pointers.size<2)gesture=null;if(drawing){drawing=false;ctx.closePath();schedulePadSave()} }
+canvas.addEventListener("pointerdown",pointerDown);canvas.addEventListener("pointermove",pointerMove);canvas.addEventListener("pointerup",pointerUp);canvas.addEventListener("pointercancel",pointerUp);canvas.addEventListener("lostpointercapture",pointerUp);
+function schedulePadSave(){clearTimeout(schedulePadSave.t);schedulePadSave.t=setTimeout(savePad,500)}
+async function savePad(){try{const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));await dbSet("roughPad",blob);markLocalChange();$("#padStatus").textContent="Saved locally";scheduleSync()}catch{$("#padStatus").textContent="Save failed"}}
+async function loadPad(){const blob=await dbGet("roughPad");if(blob){const url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url)};img.src=url}}
+loadPad();
+$("#penTool").onclick=()=>{tool="pen";$("#penTool").classList.add("primary");$("#eraserTool").classList.remove("primary")};$("#eraserTool").onclick=()=>{tool="eraser";$("#eraserTool").classList.add("primary");$("#penTool").classList.remove("primary")};$("#textTool").onclick=()=>{tool="text";openTextModal()};$("#penWidth").oninput=e=>penWidth=Number(e.target.value);
+const colors=["#20202b","#e34d65","#e49a28","#1c9c70","#3478d4","#8058c7","#ffffff"];
+$("#swatches").innerHTML=colors.map((c,i)=>`<button class="swatch ${i===0?"active":""}" style="background:${c}" data-color="${c}" aria-label="Pen colour"></button>`).join("");$$(".swatch").forEach(b=>b.onclick=()=>{$$(".swatch").forEach(x=>x.classList.toggle("active",x===b));penColor=b.dataset.color;tool="pen";$("#penTool").classList.add("primary");$("#eraserTool").classList.remove("primary")});
+$("#undoTool").onclick=()=>{if(history.length){redoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));ctx.putImageData(history.pop(),0,0);schedulePadSave()}};$("#redoTool").onclick=()=>{if(redoStack.length){history.push(ctx.getImageData(0,0,canvas.width,canvas.height));ctx.putImageData(redoStack.pop(),0,0);schedulePadSave()}};
+$("#clearTool").onclick=()=>{if(confirm("Clear the entire rough pad?")){snapshot();ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);schedulePadSave()}};$("#resetView").onclick=()=>{view.initialized=false;resizePadView()};$("#savePad").onclick=savePad;$("#exportPad").onclick=()=>{const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download="jee-os-rough-pad.png";a.click()};
+function openTextModal(){$("#textModal").classList.add("open");$("#padText").focus()}function closeTextModal(){$("#textModal").classList.remove("open");tool="pen"}$("#closeText").onclick=closeTextModal;$("#cancelText").onclick=closeTextModal;$("#placeText").onclick=()=>{const t=$("#padText").value.trim();if(!t)return;saveSnapshot();ctx.fillStyle=penColor;ctx.font=`${Math.max(12,Math.min(120,Number($("#padTextSize").value)||36))}px system-ui`;const x=canvas.width/2-ctx.measureText(t).width/2,y=canvas.height/2;ctx.fillText(t,x,y);$("#padText").value="";closeTextModal();schedulePadSave()};
+
+// Calculator
+let calcExpr="",calcLast="";
+const keys=["sin","cos","tan","asin","acos","atan","√","x²","^","ln","log","(",")","π","e","7","8","9","÷","DEL","4","5","6","×","AC","1","2","3","−","+","0",".","Ans","!","="];
+$("#keypad").innerHTML=keys.map(k=>`<button class="${["="].includes(k)?"equal":(["÷","×","−","+","^","DEL","AC"].includes(k)?"op":"")}" data-key="${k}">${k}</button>`).join("");
+function factorial(n){if(n<0||n>170||!Number.isInteger(n))throw Error("Factorial requires an integer from 0 to 170");let v=1;for(let i=2;i<=n;i++)v*=i;return v}
+function calculate(expr){let s=expr.replace(/π/g,"Math.PI").replace(/\be\b/g,"Math.E").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/\^/g,"**").replace(/√\(/g,"Math.sqrt(").replace(/√(?=[0-9])/g,"Math.sqrt").replace(/x²/g,"**2").replace(/\b(sin|cos|tan|asin|acos|atan|ln|log)\(/g,(m,f)=>({sin:"Math.sin",cos:"Math.cos",tan:"Math.tan",asin:"Math.asin",acos:"Math.acos",atan:"Math.atan",ln:"Math.log",log:"Math.log10"}[f]+"("));if($("#angleMode").value==="DEG"){s=s.replace(/Math\.(sin|cos|tan)\(([^()]*)\)/g,(_,f,x)=>`Math.${f}((${x})*Math.PI/180)`).replace(/Math\.(asin|acos|atan)\(([^()]*)\)/g,(_,f,x)=>`(Math.${f}(${x})*180/Math.PI)`)}s=s.replace(/(\d+(?:\.\d+)?)!/g,"factorial($1)");if(!/^[0-9+\-*/().,\sA-Za-z_]+$/.test(s)||/(?:window|document|constructor|__proto__|=>)/i.test(s))throw Error("Invalid expression");const val=Function("factorial",`"use strict";return (${s})`)(factorial);if(!Number.isFinite(val))throw Error("Result is not finite");return Number(val.toPrecision(12))}
+function pressKey(k){if(k==="AC"){calcExpr="";$("#calcHistory").textContent="";$("#calcDisplay").textContent="0";return}if(k==="DEL"){calcExpr=calcExpr.slice(0,-1)}else if(k==="="){try{const result=calculate(calcExpr);calcLast=String(result);$("#calcHistory").textContent=calcExpr+" =";calcExpr=String(result)}catch(e){$("#calcHistory").textContent=e.message;$("#calcDisplay").textContent="Error";return}}else if(k==="Ans")calcExpr+=calcLast||"0";else if(k==="√")calcExpr+="√(";else if(["sin","cos","tan","asin","acos","atan","ln","log"].includes(k))calcExpr+=k+"(";else calcExpr+=k;$("#calcDisplay").textContent=calcExpr||"0"}
+$("#keypad").onclick=e=>{const b=e.target.closest("[data-key]");if(b){pressKey(b.dataset.key);if(b.dataset.key!=="=")$("#calcDisplay").textContent=calcExpr||"0"}};
+document.addEventListener("keydown",e=>{if(currentPage!=="calculator"||e.target.matches("input"))return;if(/^[0-9.]$/.test(e.key))pressKey(e.key);else if(e.key==="Enter")pressKey("=");else if(e.key==="Backspace")pressKey("DEL");else if(["+","-","*","/","(",")","^"].includes(e.key))pressKey(e.key==="*"?"×":e.key==="/"?"÷":e.key==="-"?"−":e.key)});
+
+// Periodic table dataset: symbol, name, category, approximate atomic mass
+const rawElements=`H|Hydrogen|nonmetal|1.008
+He|Helium|noble gas|4.003
+Li|Lithium|alkali metal|6.94
+Be|Beryllium|alkaline earth metal|9.012
+B|Boron|metalloid|10.81
+C|Carbon|nonmetal|12.011
+N|Nitrogen|nonmetal|14.007
+O|Oxygen|nonmetal|15.999
+F|Fluorine|halogen|18.998
+Ne|Neon|noble gas|20.180
+Na|Sodium|alkali metal|22.990
+Mg|Magnesium|alkaline earth metal|24.305
+Al|Aluminium|post-transition metal|26.982
+Si|Silicon|metalloid|28.085
+P|Phosphorus|nonmetal|30.974
+S|Sulfur|nonmetal|32.06
+Cl|Chlorine|halogen|35.45
+Ar|Argon|noble gas|39.948
+K|Potassium|alkali metal|39.098
+Ca|Calcium|alkaline earth metal|40.078
+Sc|Scandium|transition metal|44.956
+Ti|Titanium|transition metal|47.867
+V|Vanadium|transition metal|50.942
+Cr|Chromium|transition metal|51.996
+Mn|Manganese|transition metal|54.938
+Fe|Iron|transition metal|55.845
+Co|Cobalt|transition metal|58.933
+Ni|Nickel|transition metal|58.693
+Cu|Copper|transition metal|63.546
+Zn|Zinc|transition metal|65.38
+Ga|Gallium|post-transition metal|69.723
+Ge|Germanium|metalloid|72.630
+As|Arsenic|metalloid|74.922
+Se|Selenium|nonmetal|78.971
+Br|Bromine|halogen|79.904
+Kr|Krypton|noble gas|83.798
+Rb|Rubidium|alkali metal|85.468
+Sr|Strontium|alkaline earth metal|87.62
+Y|Yttrium|transition metal|88.906
+Zr|Zirconium|transition metal|91.224
+Nb|Niobium|transition metal|92.906
+Mo|Molybdenum|transition metal|95.95
+Tc|Technetium|transition metal|98
+Ru|Ruthenium|transition metal|101.07
+Rh|Rhodium|transition metal|102.906
+Pd|Palladium|transition metal|106.42
+Ag|Silver|transition metal|107.868
+Cd|Cadmium|transition metal|112.414
+In|Indium|post-transition metal|114.818
+Sn|Tin|post-transition metal|118.710
+Sb|Antimony|metalloid|121.760
+Te|Tellurium|metalloid|127.60
+I|Iodine|halogen|126.904
+Xe|Xenon|noble gas|131.293
+Cs|Caesium|alkali metal|132.905
+Ba|Barium|alkaline earth metal|137.327
+La|Lanthanum|lanthanide|138.905
+Ce|Cerium|lanthanide|140.116
+Pr|Praseodymium|lanthanide|140.908
+Nd|Neodymium|lanthanide|144.242
+Pm|Promethium|lanthanide|145
+Sm|Samarium|lanthanide|150.36
+Eu|Europium|lanthanide|151.964
+Gd|Gadolinium|lanthanide|157.25
+Tb|Terbium|lanthanide|158.925
+Dy|Dysprosium|lanthanide|162.500
+Ho|Holmium|lanthanide|164.930
+Er|Erbium|lanthanide|167.259
+Tm|Thulium|lanthanide|168.934
+Yb|Ytterbium|lanthanide|173.045
+Lu|Lutetium|lanthanide|174.967
+Hf|Hafnium|transition metal|178.49
+Ta|Tantalum|transition metal|180.948
+W|Tungsten|transition metal|183.84
+Re|Rhenium|transition metal|186.207
+Os|Osmium|transition metal|190.23
+Ir|Iridium|transition metal|192.217
+Pt|Platinum|transition metal|195.084
+Au|Gold|transition metal|196.967
+Hg|Mercury|transition metal|200.592
+Tl|Thallium|post-transition metal|204.38
+Pb|Lead|post-transition metal|207.2
+Bi|Bismuth|post-transition metal|208.980
+Po|Polonium|post-transition metal|209
+At|Astatine|halogen|210
+Rn|Radon|noble gas|222
+Fr|Francium|alkali metal|223
+Ra|Radium|alkaline earth metal|226
+Ac|Actinium|actinide|227
+Th|Thorium|actinide|232.038
+Pa|Protactinium|actinide|231.036
+U|Uranium|actinide|238.029
+Np|Neptunium|actinide|237
+Pu|Plutonium|actinide|244
+Am|Americium|actinide|243
+Cm|Curium|actinide|247
+Bk|Berkelium|actinide|247
+Cf|Californium|actinide|251
+Es|Einsteinium|actinide|252
+Fm|Fermium|actinide|257
+Md|Mendelevium|actinide|258
+No|Nobelium|actinide|259
+Lr|Lawrencium|actinide|266
+Rf|Rutherfordium|transition metal|267
+Db|Dubnium|transition metal|268
+Sg|Seaborgium|transition metal|269
+Bh|Bohrium|transition metal|270
+Hs|Hassium|transition metal|277
+Mt|Meitnerium|unknown|278
+Ds|Darmstadtium|unknown|281
+Rg|Roentgenium|unknown|282
+Cn|Copernicium|transition metal|285
+Nh|Nihonium|unknown|286
+Fl|Flerovium|post-transition metal|289
+Mc|Moscovium|unknown|290
+Lv|Livermorium|unknown|293
+Ts|Tennessine|halogen|294
+Og|Oganesson|noble gas|294`;
+const elements=rawElements.split("\n").map((l,i)=>{const [symbol,name,category,mass]=l.split("|");return {z:i+1,symbol,name,category,mass}});
+const positions={1:[1,1],2:[18,1],3:[1,2],4:[2,2],5:[13,2],6:[14,2],7:[15,2],8:[16,2],9:[17,2],10:[18,2],11:[1,3],12:[2,3],13:[13,3],14:[14,3],15:[15,3],16:[16,3],17:[17,3],18:[18,3]};
+for(let z=19;z<=54;z++){const p=z<=36?4:5;let col=z<=36?z-18:z-36;positions[z]=[col,p]}
+for(let z=55;z<=86;z++){if(z<=56)positions[z]=[z-54,6];else if(z<=71)positions[z]=[z-54,9];else positions[z]=[z-68,6]}
+for(let z=87;z<=118;z++){if(z<=88)positions[z]=[z-86,7];else if(z<=103)positions[z]=[z-86,10];else positions[z]=[z-100,7]}
+function renderPeriodic(){const q=$("#elementSearch").value.toLowerCase().trim();const grid=$("#periodicGrid");grid.innerHTML="";const byPos=new Map(elements.map(e=>[positions[e.z].join(","),e]));for(let row=1;row<=10;row++)for(let col=1;col<=18;col++){const e=byPos.get(`${col},${row}`);if(!e){const d=document.createElement("div");d.className="element empty";grid.append(d);continue}const show=!q||`${e.name} ${e.symbol} ${e.z}`.toLowerCase().includes(q);const b=document.createElement("button");b.className="element"+(show?"":" hidden");b.innerHTML=`<small>${e.z}</small><strong>${e.symbol}</strong><small>${e.mass}</small>`;b.title=e.name;b.onclick=()=>showElement(e);grid.append(b)}$("#elementCount").textContent=`${elements.filter(e=>!q||`${e.name} ${e.symbol} ${e.z}`.toLowerCase().includes(q)).length} of 118`}
+// Aufbau configurations with commonly taught ground-state exceptions.
+const aufbauOrder=[[1,'s',2],[2,'s',2],[2,'p',6],[3,'s',2],[3,'p',6],[4,'s',2],[3,'d',10],[4,'p',6],[5,'s',2],[4,'d',10],[5,'p',6],[6,'s',2],[4,'f',14],[5,'d',10],[6,'p',6],[7,'s',2],[5,'f',14],[6,'d',10],[7,'p',6]];
+const configExceptions={24:'[Ar] 3d⁵ 4s¹',29:'[Ar] 3d¹⁰ 4s¹',41:'[Kr] 4d⁴ 5s¹',42:'[Kr] 4d⁵ 5s¹',44:'[Kr] 4d⁷ 5s¹',45:'[Kr] 4d⁸ 5s¹',46:'[Kr] 4d¹⁰',47:'[Kr] 4d¹⁰ 5s¹',57:'[Xe] 5d¹ 6s²',58:'[Xe] 4f¹ 5d¹ 6s²',64:'[Xe] 4f⁷ 5d¹ 6s²',78:'[Xe] 4f¹⁴ 5d⁹ 6s¹',79:'[Xe] 4f¹⁴ 5d¹⁰ 6s¹',89:'[Rn] 6d¹ 7s²',90:'[Rn] 6d² 7s²',91:'[Rn] 5f² 6d¹ 7s²',92:'[Rn] 5f³ 6d¹ 7s²',93:'[Rn] 5f⁴ 6d¹ 7s²',96:'[Rn] 5f⁷ 6d¹ 7s²'};
+const noble=[{z:2,s:'He'},{z:10,s:'Ne'},{z:18,s:'Ar'},{z:36,s:'Kr'},{z:54,s:'Xe'},{z:86,s:'Rn'}];
+function fullConfig(z){let left=z,parts=[];for(const [n,l,cap] of aufbauOrder){if(left<=0)break;const v=Math.min(left,cap);parts.push({n,l,v});left-=v}return parts}
+function configText(z){if(configExceptions[z])return configExceptions[z];const parts=fullConfig(z);let core=null;for(const x of noble)if(x.z<z)core=x;if(!core)return parts.map(a=>`${a.n}${a.l}${sup(a.v)}`).join(' ');let rem=z-core.z;const tail=[];for(const [n,l,cap] of aufbauOrder){if(rem<=0)break;const before=fullConfig(core.z).find(a=>a.n===n&&a.l===l)?.v||0;const total=Math.min(cap,before+rem);const add=total-before;if(add>0){tail.push(`${n}${l}${sup(add)}`);rem-=add}}return `[${core.s}] ${tail.join(' ')}`}
+function sup(v){return String(v).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d])}
+const oxidation={1:'+1, −1',2:'0',3:'+1',4:'+2',5:'+3',6:'−4, +2, +4',7:'−3, +3, +5',8:'−2',9:'−1',10:'0',11:'+1',12:'+2',13:'+3',14:'−4, +2, +4',15:'−3, +3, +5',16:'−2, +4, +6',17:'−1, +1, +3, +5, +7',18:'0',19:'+1',20:'+2',21:'+3',22:'+2, +3, +4',23:'+2, +3, +4, +5',24:'+2, +3, +6',25:'+2, +4, +7',26:'+2, +3',27:'+2, +3',28:'+2, +3',29:'+1, +2',30:'+2',31:'+1, +3',32:'−4, +2, +4',33:'−3, +3, +5',34:'−2, +4, +6',35:'−1, +1, +3, +5, +7',36:'0',47:'+1',50:'+2, +4',53:'−1, +1, +5, +7',55:'+1',56:'+2',79:'+1, +3',80:'+1, +2'};
+const electronegativity={1:2.20,3:0.98,4:1.57,5:2.04,6:2.55,7:3.04,8:3.44,9:3.98,11:0.93,12:1.31,13:1.61,14:1.90,15:2.19,16:2.58,17:3.16,19:0.82,20:1.00,26:1.83,29:1.90,30:1.65,35:2.96,47:1.93,53:2.66,79:2.54};
+function periodOf(z){return z<=2?1:z<=10?2:z<=18?3:z<=36?4:z<=54?5:z<=86?6:7}
+function blockOf(z){if([2,10,18,36,54,86,118].includes(z))return 'p';if(z===1||[3,4,11,12,19,20,37,38,55,56,87,88].includes(z))return 's';if((z>=57&&z<=71)||(z>=89&&z<=103))return 'f';if((z>=21&&z<=30)||(z>=39&&z<=48)||(z>=72&&z<=80)||(z>=104&&z<=112))return 'd';return 'p'}
+function actualConfigParts(z){const txt=configText(z);const coreMatch=txt.match(/^\[([A-Za-z]+)\]\s*/);let parts=coreMatch?fullConfig(({He:2,Ne:10,Ar:18,Kr:36,Xe:54,Rn:86})[coreMatch[1]]):[];const tail=coreMatch?txt.slice(coreMatch[0].length):txt;const supMap={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9};for(const m of tail.matchAll(/(\d)([spdf])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)){const v=Number([...m[3]].map(c=>supMap[c]).join(''));parts.push({n:+m[1],l:m[2],v})}return parts}
+function valenceConfig(z){const cfg=configText(z);return cfg.replace(/^\[[A-Za-z]+\]\s*/,'')||cfg}
+function orbitalDiagram(z){const txt=configText(z),tail=txt.replace(/^\[[A-Za-z]+\]\s*/,'');const supMap={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9};const parts=[...tail.matchAll(/(\d)([spdf])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)].map(m=>({label:m[1]+m[2],l:m[2],v:Number([...m[3]].map(c=>supMap[c]).join(''))}));return parts.map(target=>{const count={s:1,p:3,d:5,f:7}[target.l];const boxes=Array(count).fill('');let left=target.v;for(let i=0;i<count&&left>0;i++,left--)boxes[i]='↑';for(let i=0;i<count&&left>0;i++,left--)boxes[i]+='↓';return `<div style="margin-top:7px"><div class="muted" style="font-size:11px">${target.label}</div><div class="orbital-boxes">${boxes.map(x=>`<span class="orbital-box">${x||'·'}</span>`).join('')}</div></div>`}).join('')}
+// Selected, commonly examined periodic-property reference values. Radii are approximate empirical/atomic values in pm; values depend on definition and coordination.
+const periodicExtra={1:{radius:53,ie:1312,ea:72.8},2:{radius:31,ie:2372,ea:0},3:{radius:167,ie:520,ea:59.6},4:{radius:112,ie:900,ea:0},5:{radius:87,ie:801,ea:26.7},6:{radius:67,ie:1086,ea:121.8},7:{radius:56,ie:1402,ea:-6.8},8:{radius:48,ie:1314,ea:141},9:{radius:42,ie:1681,ea:328},10:{radius:38,ie:2081,ea:0},11:{radius:145,ie:746,ea:118.4},12:{radius:142,ie:906,ea:0},13:{radius:118,ie:578,ea:42.5},14:{radius:111,ie:787,ea:134.1},15:{radius:98,ie:1012,ea:72},16:{radius:88,ie:1000,ea:200},17:{radius:79,ie:1251,ea:349},18:{radius:71,ie:1521,ea:0},19:{radius:243,ie:419,ea:48.4},20:{radius:194,ie:590,ea:2.4},26:{radius:156,ie:763,ea:15.7},29:{radius:145,ie:746,ea:118.4},30:{radius:142,ie:906,ea:0},35:{radius:94,ie:1140,ea:324.6},47:{radius:165,ie:731,ea:125.6},53:{radius:115,ie:1008,ea:295.2},79:{radius:174,ie:890,ea:222.8}};
+function differentiatingElectron(z){const parts=actualConfigParts(z);const last=parts[parts.length-1];if(!last)return null;const lval={s:0,p:1,d:2,f:3}[last.l],ml=-lval+(last.v-1)%({s:2,p:6,d:10,f:14}[last.l] > 2*lval+1 ? 2*lval+1 : 2*lval+1);const within=last.v;const mlVal=within<=2*lval+1?-lval+within-1:-lval+(within-(2*lval+1))-1;const ms=within<=2*lval+1?'+½':'−½';return {n:last.n,l:last.l,ml:mlVal,ms};}
+function showElement(e){$$('.element').forEach(b=>b.classList.remove('active'));const b=$$('.element').find(x=>x.title===e.name);b?.classList.add('active');const shells=Array(7).fill(0);const actualParts=actualConfigParts(e.z);actualParts.forEach(a=>shells[a.n-1]+=a.v);const period=periodOf(e.z),block=blockOf(e.z),pos=positions[e.z],group=(block==='f'?'f-block':String(pos[0]));const oxidationText=oxidation[e.z]||'Variable / limited data';const en=electronegativity[e.z]!==undefined?electronegativity[e.z]:'—';const config=configText(e.z);const valence=valenceConfig(e.z);const valenceElectrons=actualParts.filter(a=>a.n===Math.max(...actualParts.map(x=>x.n)) || (block==='d'&&a.l==='d') || (block==='f'&&a.l==='f')).reduce((n,a)=>n+a.v,0);const extra=periodicExtra[e.z]||{};const qn=differentiatingElectron(e.z);const details=[['Atomic number',e.z],['Atomic mass (u)',e.mass],['Period',period],['Group',group],['Block',block+'-block'],['Valence electrons†',valenceElectrons],['Valence configuration',valence],['Shell distribution',shells.map((x,i)=>x?`${'KLMNOPQ'[i]}:${x}`:null).filter(Boolean).join(' · ')],['Common oxidation states',oxidationText],['Pauling electronegativity',en],['Atomic radius (pm)',extra.radius??'Not listed'],['1st ionization enthalpy (kJ mol⁻¹)',extra.ie??'Not listed'],['Electron gain enthalpy (kJ mol⁻¹)',extra.ea??'Not listed'],['Last listed subshell electron n, l, mₗ, mₛ',qn?`${qn.n}, ${qn.l==='s'?0:qn.l==='p'?1:qn.l==='d'?2:3}, ${qn.ml}, ${qn.ms}`:'—']];$('#elementDetail').innerHTML=`<div class="row between"><div><div class="eyebrow">ELEMENT ${e.z}</div><div style="font-size:34px;font-weight:750">${e.symbol} <span style="font-size:19px">${e.name}</span></div></div><div style="font-size:12px;color:var(--muted);text-align:right">${e.category}</div></div><div class="element-props">${details.map(([k,v])=>`<div class="prop"><b>${v}</b><small>${k}</small></div>`).join('')}</div><article class="formula" style="margin-top:12px"><b>Full electron configuration</b><div class="orbital-line">${config}</div><div class="muted" style="font-size:11px;margin-top:4px">Ground-state configuration; bracket notation uses the preceding noble-gas core. †Valence-electron count is a useful convention, but transition/f-block counting can vary by chemical context.</div></article><article class="formula" style="margin-top:9px"><b>Orbital box diagrams (valence subshells)</b>${orbitalDiagram(e.z)}<div class="muted" style="font-size:11px;margin-top:7px">Hund's rule: orbitals of equal energy fill singly before pairing. Arrows represent electron spins; each box is one orbital. Atomic radius, ionization enthalpy and electron-gain enthalpy are shown only where a curated value is included; values vary by measurement convention. Configurations for the heaviest synthetic elements are predicted/approximate.</div></article>`}
+$("#elementSearch").oninput=renderPeriodic;renderPeriodic();
+
+// Formula reference
+const formulas=[
+["Physics","Kinematics","v = u + at","First equation of motion"],
+["Physics","Displacement","s = ut + ½at²","Constant acceleration"],
+["Physics","Velocity relation","v² = u² + 2as","Constant acceleration"],
+["Physics","Newton's second law","F = ma","Net force"],
+["Physics","Momentum","p = mv","Linear momentum"],
+["Physics","Work","W = Fs cos θ","Constant force"],
+["Physics","Kinetic energy","K = ½mv²","Translational kinetic energy"],
+["Physics","Potential energy","U = mgh","Near Earth's surface"],
+["Physics","Power","P = W/t = Fv","Average power; second form for parallel force and velocity"],
+["Physics","Circular motion","aᶜ = v²/r = ω²r","Centripetal acceleration"],
+["Physics","Gravitation","F = Gm₁m₂/r²","Newton's law of gravitation"],
+["Physics","Electric field","E = F/q","Electric field definition"],
+["Physics","Coulomb's law","F = k|q₁q₂|/r²","Magnitude in vacuum"],
+["Physics","Capacitance","C = Q/V","Capacitance definition"],
+["Physics","Ohm's law","V = IR","Ohmic conductor"],
+["Physics","Electrical power","P = VI = I²R = V²/R","Resistive circuit"],
+["Physics","Wave speed","v = fλ","Wave relation"],
+["Physics","Lens formula","1/f = 1/v − 1/u","Cartesian sign convention"],
+["Physics","Ideal gas","PV = nRT","Ideal gas equation"],
+["Physics","First law","ΔQ = ΔU + W","Work done by system convention"],
+["Chemistry","Mole relation","n = m/M","Mass and molar mass"],
+["Chemistry","Molarity","M = n/V(L)","Moles of solute per litre of solution"],
+["Chemistry","Molality","m = n / mass of solvent (kg)","Moles per kilogram of solvent"],
+["Chemistry","Ideal gas","PV = nRT","Gas laws"],
+["Chemistry","pH","pH = −log₁₀[H⁺]","For dilute aqueous solutions"],
+["Chemistry","Gibbs energy","ΔG = ΔH − TΔS","At constant temperature and pressure"],
+["Chemistry","Equilibrium constant","Kc = [products]ᵖ / [reactants]ʳ","Powers are stoichiometric coefficients"],
+["Chemistry","Nernst equation","E = E° − (RT/nF) ln Q","Cell potential"],
+["Chemistry","Faraday's law","m = MIt / nF","Electrolysis; molar mass M"],
+["Chemistry","Half-life (first order)","t½ = 0.693/k","First-order reaction"],
+["Chemistry","Arrhenius equation","k = A e^(−Ea/RT)","Temperature dependence"],
+["Mathematics","Quadratic roots","x = (−b ± √(b²−4ac))/(2a)","For ax² + bx + c = 0"],
+["Mathematics","Arithmetic progression","aₙ = a + (n−1)d","Nth term"],
+["Mathematics","AP sum","Sₙ = n/2 [2a+(n−1)d]","Sum of first n terms"],
+["Mathematics","Geometric progression","aₙ = arⁿ⁻¹","Nth term"],
+["Mathematics","GP sum","Sₙ = a(rⁿ−1)/(r−1)","For r ≠ 1"],
+["Mathematics","Binomial theorem","(x+y)ⁿ = Σ ⁿCᵣ xⁿ⁻ʳyʳ","For non-negative integer n"],
+["Mathematics","Derivative power rule","d(xⁿ)/dx = nxⁿ⁻¹","Differentiation"],
+["Mathematics","Product rule","(uv)' = u'v + uv'","Differentiation"],
+["Mathematics","Chain rule","dy/dx = (dy/du)(du/dx)","Composite functions"],
+["Mathematics","Basic integral","∫xⁿ dx = xⁿ⁺¹/(n+1) + C","For n ≠ −1"],
+["Mathematics","Trigonometric identity","sin²θ + cos²θ = 1","Fundamental identity"],
+["Mathematics","Sine rule","a/sin A = b/sin B = c/sin C","Triangle relation"],
+["Mathematics","Cosine rule","c² = a²+b²−2ab cos C","Triangle relation"],
+["Mathematics","Circle","(x−h)²+(y−k)² = r²","Centre (h,k), radius r"],
+["Mathematics","Distance formula","d = √[(x₂−x₁)²+(y₂−y₁)²]","Coordinate geometry"],
+["Physics","Average velocity","v̄ = Δx/Δt","Displacement divided by elapsed time"],
+["Physics","Relative velocity","v_AB = v_A − v_B","Vector subtraction"],
+["Physics","Projectile range","R = u² sin 2θ/g","Same launch and landing level"],
+["Physics","Projectile maximum height","H = u² sin²θ/(2g)","Same launch and landing level"],
+["Physics","Projectile time of flight","T = 2u sin θ/g","Same launch and landing level"],
+["Physics","Banking of roads","tan θ = v²/(rg)","Ideal frictionless banking"],
+["Physics","Friction","f_s ≤ μ_s N; f_k = μ_k N","Static and kinetic friction"],
+["Physics","Spring force","F = −kx","Hooke's law"],
+["Physics","Spring potential energy","U = ½kx²","Elastic potential energy"],
+["Physics","Centre of mass","r_cm = Σmᵢrᵢ/Σmᵢ","System of particles"],
+["Physics","Torque","τ = r × F","Magnitude rF sin θ"],
+["Physics","Angular momentum","L = Iω","Rigid body about fixed axis"],
+["Physics","Rotational kinetic energy","K = ½Iω²","About fixed axis"],
+["Physics","Rolling condition","v_cm = Rω","Pure rolling"],
+["Physics","Moment of inertia","I = Σmᵢrᵢ²","Discrete mass distribution"],
+["Physics","Parallel axis theorem","I = I_cm + Md²","Axis parallel to centre-of-mass axis"],
+["Physics","Perpendicular axis theorem","I_z = I_x + I_y","Plane lamina"],
+["Physics","Gravitational potential","V = −GM/r","Zero at infinity"],
+["Physics","Orbital speed","v_o = √(GM/r)","Circular orbit"],
+["Physics","Escape speed","v_e = √(2GM/R)","From surface of spherical body"],
+["Physics","SHM displacement","x = A cos(ωt + φ)","One possible phase convention"],
+["Physics","SHM time period: spring","T = 2π√(m/k)","Mass-spring system"],
+["Physics","SHM time period: pendulum","T = 2π√(l/g)","Small oscillations"],
+["Physics","SHM energy","E = ½kA² = constant","Ideal oscillator"],
+["Physics","Pressure","P = F/A","Normal force per area"],
+["Physics","Hydrostatic pressure","P = P₀ + ρgh","Depth h below surface"],
+["Physics","Buoyant force","F_B = ρ_fluid g V_displaced","Archimedes' principle"],
+["Physics","Continuity equation","A₁v₁ = A₂v₂","Incompressible steady flow"],
+["Physics","Bernoulli equation","P + ½ρv² + ρgh = constant","Ideal steady flow along streamline"],
+["Physics","Surface tension","S = F/l","Force per unit length"],
+["Physics","Capillary rise","h = 2S cos θ/(ρgr)","Circular capillary tube"],
+["Physics","Calorimetry","Q = mcΔT","No phase change"],
+["Physics","Latent heat","Q = mL","During phase change"],
+["Physics","Thermal expansion","ΔL = αL₀ΔT","Linear expansion"],
+["Physics","Heat conduction","Q/t = kAΔT/L","Steady conduction through slab"],
+["Physics","Kinetic theory pressure","P = ⅓ρc_rms²","Ideal gas"],
+["Physics","RMS speed","c_rms = √(3RT/M)","Molar mass M in kg mol⁻¹"],
+["Physics","First law (chemistry convention)","ΔU = q + w","Work done on system positive"],
+["Physics","Carnot efficiency","η = 1 − T_C/T_H","Temperatures in kelvin"],
+["Physics","Coulomb field","E = kq/r²","Point charge; radial magnitude"],
+["Physics","Electric potential","V = kq/r","Point charge; zero at infinity"],
+["Physics","Dipole moment","p = q × 2a","Magnitude for charges ±q separated by 2a"],
+["Physics","Dipole torque","τ = pE sin θ","Uniform electric field"],
+["Physics","Gauss's law","∮E·dA = q_enclosed/ε₀","Closed surface"],
+["Physics","Parallel plate capacitor","C = ε₀A/d","Vacuum, neglecting fringing"],
+["Physics","Capacitor energy","U = ½CV² = Q²/(2C)","Stored electrostatic energy"],
+["Physics","Dielectric capacitor","C = Kε₀A/d","Completely filled dielectric"],
+["Physics","Drift current","I = neAv_d","Magnitude for one carrier type"],
+["Physics","Resistivity","R = ρL/A","Uniform conductor"],
+["Physics","Temperature dependence of resistance","R = R₀[1 + αΔT]","Approximate linear relation"],
+["Physics","Series resistors","R_eq = R₁ + R₂ + …","Series combination"],
+["Physics","Parallel resistors","1/R_eq = 1/R₁ + 1/R₂ + …","Parallel combination"],
+["Physics","Wheatstone bridge","P/Q = R/S","Balanced bridge"],
+["Physics","Magnetic force","F = qvB sin θ","Charge moving in magnetic field"],
+["Physics","Force on wire","F = BIL sin θ","Straight current-carrying wire"],
+["Physics","Charged particle radius","r = mv/(|q|B)","Velocity perpendicular to uniform B"],
+["Physics","Biot–Savart law","dB = (μ₀/4π) I dl sin θ/r²","Magnitude"],
+["Physics","Field of long straight wire","B = μ₀I/(2πr)","Long straight conductor"],
+["Physics","Field at solenoid centre","B = μ₀nI","Long solenoid"],
+["Physics","Magnetic dipole moment","μ = NIA","Planar coil"],
+["Physics","Faraday's law","ε = −dΦ_B/dt","Induced emf"],
+["Physics","Motional emf","ε = Blv","Mutually perpendicular B, l and v"],
+["Physics","Inductor energy","U = ½LI²","Energy stored in inductor"],
+["Physics","AC impedance (series RLC)","Z = √[R² + (X_L−X_C)²]","X_L = ωL; X_C = 1/(ωC)"],
+["Physics","Resonance frequency","ω₀ = 1/√(LC)","Ideal series RLC"],
+["Physics","Transformer ratio","V_s/V_p = N_s/N_p","Ideal transformer"],
+["Physics","Mirror formula","1/f = 1/v + 1/u","Cartesian sign convention"],
+["Physics","Magnification (mirror)","m = −v/u = h_i/h_o","Spherical mirror"],
+["Physics","Young double-slit fringe width","β = λD/d","D ≫ d"],
+["Physics","Photoelectric equation","hν = φ + K_max","Einstein equation"],
+["Physics","de Broglie wavelength","λ = h/p","Matter waves"],
+["Physics","Bohr radius (hydrogen-like)","r_n = a₀n²/Z","Bohr model"],
+["Physics","Bohr energy levels","E_n = −13.6 Z²/n² eV","Hydrogen-like species"],
+["Physics","Radioactive decay","N = N₀e^(−λt)","Decay constant λ"],
+["Physics","Nuclear binding energy","E_b = Δmc²","Mass defect Δm"],
+["Chemistry","Number of particles","N = nN_A","Avogadro constant"],
+["Chemistry","Mole fraction","x_i = n_i/Σn_i","Component i"],
+["Chemistry","Mass percentage","% by mass = (mass solute/mass solution)×100","Concentration"],
+["Chemistry","Dilution","M₁V₁ = M₂V₂","Same solute before and after dilution"],
+["Chemistry","Raoult's law","p_i = x_i p_i°","Ideal solution"],
+["Chemistry","Relative lowering of vapour pressure","(p°−p)/p° = x_solute","Dilute solution, non-volatile solute"],
+["Chemistry","Elevation in boiling point","ΔT_b = K_b m","Colligative property"],
+["Chemistry","Depression in freezing point","ΔT_f = K_f m","Colligative property"],
+["Chemistry","Osmotic pressure","π = CRT","Dilute solution"],
+["Chemistry","van't Hoff factor","i = observed colligative effect/calculated effect","Accounts for association/dissociation"],
+["Chemistry","Gibbs energy and equilibrium","ΔG° = −RT ln K","Standard reaction Gibbs energy"],
+["Chemistry","Reaction quotient relation","ΔG = ΔG° + RT ln Q","At any composition"],
+["Chemistry","Equilibrium constant Kp–Kc","K_p = K_c(RT)^Δn_g","Ideal gases"],
+["Chemistry","Weak acid approximation","[H⁺] ≈ √(K_a C)","Monoprotic weak acid, small dissociation"],
+["Chemistry","Weak base approximation","[OH⁻] ≈ √(K_b C)","Weak base, small dissociation"],
+["Chemistry","Buffer (Henderson–Hasselbalch)","pH = pK_a + log([salt]/[acid])","Acidic buffer"],
+["Chemistry","Solubility product","K_sp = product of ionic concentrations","Each concentration raised to its stoichiometric power"],
+["Chemistry","Degree of dissociation (weak electrolyte)","K ≈ Cα²/(1−α)","For a simple 1:1 dissociation; equilibrium expression"],
+["Chemistry","Conductivity","κ = cell constant/R","Specific conductance"],
+["Chemistry","Molar conductivity","Λ_m = κ×1000/C","C in mol L⁻¹; κ in S cm⁻¹"],
+["Chemistry","Kohlrausch law","Λ_m° = Σν_i λ_i°","Limiting ionic conductivities"],
+["Chemistry","Nernst equation at 298 K","E = E° − (0.0591/n)log Q","Cell potential"],
+["Chemistry","Gibbs energy of cell","ΔG = −nFE_cell","Electrochemical cell"],
+["Chemistry","Faraday constant relation","Q = It = n(electrons)F","Charge passed"],
+["Chemistry","First-order integrated rate law","k = (2.303/t)log(a/(a−x))","Reactant concentration falls from a to a−x"],
+["Chemistry","Zero-order integrated rate law","[A]_t = [A]_0 − kt","Zero-order reaction"],
+["Chemistry","Zero-order half-life","t½ = [A]₀/(2k)","Zero-order reaction"],
+["Chemistry","Second-order integrated rate law","1/[A]_t − 1/[A]₀ = kt","Single-reactant second-order reaction"],
+["Chemistry","Arrhenius two-temperature form","ln(k₂/k₁) = (E_a/R)(1/T₁−1/T₂)","Two temperatures"],
+["Chemistry","Photon energy","E = hν = hc/λ","Electromagnetic radiation"],
+["Chemistry","Rydberg equation","1/λ = RZ²(1/n₁²−1/n₂²)","Hydrogen-like atom; n₂ > n₁"],
+["Chemistry","Bohr angular momentum","mvr = nh/(2π)","Bohr model"],
+["Chemistry","Formal charge","FC = V − L − B/2","Valence electrons V, nonbonding L, bonding B"],
+["Chemistry","Bond order (MO theory)","BO = (N_b−N_a)/2","Bonding and antibonding electrons"],
+["Chemistry","Dipole moment","μ = q × r","Magnitude for separated charges"],
+["Chemistry","Enthalpy relation","ΔH = ΔU + Δn_gRT","For ideal-gas reactions"],
+["Chemistry","Hess's law","ΔH_rxn = ΣΔH_steps","Enthalpy is path independent"],
+["Chemistry","Born–Haber cycle","ΔH_f° = sum of cycle enthalpy steps","Apply Hess's law with consistent signs"],
+["Chemistry","pH and pOH","pH + pOH = 14","At 25 °C in dilute aqueous solution"],
+["Chemistry","Ionic product of water","K_w = [H⁺][OH⁻] = 10⁻¹⁴","At 25 °C"],
+["Mathematics","Permutation","ⁿPᵣ = n!/(n−r)!","Ordered selection"],
+["Mathematics","Combination","ⁿCᵣ = n!/[r!(n−r)!]","Unordered selection"],
+["Mathematics","Binomial general term","Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳbʳ","Expansion of (a+b)ⁿ"],
+["Mathematics","Complex modulus","|z| = √(x²+y²)","For z = x + iy"],
+["Mathematics","De Moivre's theorem","(cos θ+i sin θ)ⁿ = cos nθ+i sin nθ","Integer n"],
+["Mathematics","Roots of unity","zⁿ = 1 ⇒ z_k = e^(2πik/n)","k = 0,1,…,n−1"],
+["Mathematics","Sum of first n natural numbers","Σk = n(n+1)/2","k from 1 to n"],
+["Mathematics","Sum of squares","Σk² = n(n+1)(2n+1)/6","k from 1 to n"],
+["Mathematics","Sum of cubes","Σk³ = [n(n+1)/2]²","k from 1 to n"],
+["Mathematics","Derivative of sin x","d(sin x)/dx = cos x","Radians"],
+["Mathematics","Derivative of cos x","d(cos x)/dx = −sin x","Radians"],
+["Mathematics","Derivative of tan x","d(tan x)/dx = sec²x","Where defined"],
+["Mathematics","Derivative of ln x","d(ln x)/dx = 1/x","x > 0"],
+["Mathematics","Derivative of eˣ","d(eˣ)/dx = eˣ","Exponential function"],
+["Mathematics","Integration of 1/x","∫dx/x = ln|x| + C","x ≠ 0"],
+["Mathematics","Integration by parts","∫u dv = uv − ∫v du","Choose u and dv suitably"],
+["Mathematics","Substitution rule","∫f(g(x))g'(x)dx = ∫f(t)dt","Let t = g(x)"],
+["Mathematics","Area under curve","A = ∫ₐᵇ y dx","For y ≥ 0"],
+["Mathematics","Slope of line","m = (y₂−y₁)/(x₂−x₁)","Non-vertical line"],
+["Mathematics","Point-slope line","y−y₁ = m(x−x₁)","Line through (x₁,y₁)"],
+["Mathematics","Angle between two lines","tan θ = |(m₁−m₂)/(1+m₁m₂)|","When denominator is nonzero"],
+["Mathematics","Circle: general form","x²+y²+2gx+2fy+c = 0","Centre (−g,−f), radius √(g²+f²−c)"],
+["Mathematics","Parabola","y² = 4ax","Focus (a,0), directrix x=−a"],
+["Mathematics","Ellipse","x²/a² + y²/b² = 1","For a ≥ b; c² = a²−b²"],
+["Mathematics","Hyperbola","x²/a² − y²/b² = 1","c² = a²+b²"],
+["Mathematics","Determinant of 2×2 matrix","|a b; c d| = ad−bc","Two by two determinant"],
+["Mathematics","Two-vector dot product","a·b = |a||b|cos θ","Scalar product"],
+["Mathematics","Three-vector cross product magnitude","|a×b| = |a||b|sin θ","Vector product"],
+["Mathematics","Scalar triple product","a·(b×c)","Signed volume of parallelepiped"],
+["Mathematics","Conditional probability","P(A|B) = P(A∩B)/P(B)","P(B) > 0"],
+["Mathematics","Bayes' theorem","P(Aᵢ|B)=P(B|Aᵢ)P(Aᵢ)/P(B)","For a partition {Aᵢ}"],
+["Mathematics","Variance","Var(X)=E(X²)−[E(X)]²","Probability distribution"],
+["Mathematics","Mean of grouped discrete variable","E(X)=Σxᵢpᵢ","Σpᵢ=1"]
+ ,
+["Physics","Banked road (no friction)","tan θ = v²/(rg)","Design speed; horizontal circular road banked at angle θ"],
+["Physics","Banked road (with friction)","v² = rg(tan θ ± μ)/(1 ∓ μ tan θ)","Use sign according to limiting tendency; derive from force balance"],
+["Physics","Rolling without slipping","v = ωR; a = αR","Pure rolling constraint"],
+["Physics","Rotational kinetic energy","K = ½Iω²","Rigid body about a fixed axis"],
+["Physics","Angular momentum","L = Iω","Fixed-axis rotation"],
+["Physics","Torque","τ = rF sin θ = Iα","Fixed-axis rigid-body rotation"],
+["Physics","Parallel axis theorem","I = I₍cm₎ + Md²","Axis parallel to centre-of-mass axis"],
+["Physics","Perpendicular axis theorem","I_z = I_x + I_y","Planar lamina only"],
+["Physics","Escape speed","vₑ = √(2GM/R) = √(2gR)","From surface; neglect atmosphere and rotation"],
+["Physics","Orbital speed","vₒ = √(GM/r)","Circular orbit around a spherical mass"],
+["Physics","Satellite time period","T = 2π√(r³/GM)","Circular orbit"],
+["Physics","Bernoulli equation","P + ½ρv² + ρgh = constant","Steady, incompressible, non-viscous flow along a streamline"],
+["Physics","Continuity equation","A₁v₁ = A₂v₂","Incompressible steady flow"],
+["Physics","Capillary rise","h = 2S cos θ/(ρgr)","Tube radius r; contact angle θ"],
+["Physics","Heat conduction rate","Q/t = kA(T₁−T₂)/L","Steady conduction through a uniform slab"],
+["Physics","Carnot efficiency","η = 1 − T₂/T₁","Reversible engine; temperatures in kelvin"],
+["Physics","Adiabatic process","PVᵞ = constant","Ideal gas; reversible adiabatic process"],
+["Physics","RMS speed","vᵣₘₛ = √(3RT/M)","M is molar mass in kg mol⁻¹"],
+["Physics","Drift velocity","v_d = I/(nAe)","Magnitude for charge-carrier density n"],
+["Physics","Magnetic force on wire","F = BIL sin θ","Straight wire segment in uniform magnetic field"],
+["Physics","Cyclotron frequency","f = qB/(2πm)","Non-relativistic particle; ideal cyclotron"],
+["Physics","Induced emf","ε = −dΦ_B/dt","Faraday-Lenz law"],
+["Physics","AC impedance (series LCR)","Z = √[R² + (X_L−X_C)²]","X_L = ωL; X_C = 1/(ωC)"],
+["Physics","Young double-slit fringe width","β = λD/d","D ≫ d; small-angle approximation"],
+["Physics","Photoelectric equation","K_max = hν − φ = eV₀","For ν ≥ threshold frequency"],
+["Chemistry","Number of particles","N = nN_A","n in moles"],
+["Chemistry","Mole fraction","xᵢ = nᵢ/Σnⱼ","Sum of mole fractions is 1"],
+["Chemistry","Raoult's law","pᵢ = xᵢpᵢ°","Ideal solution; volatile component i"],
+["Chemistry","Elevation in boiling point","ΔT_b = iK_bm","Dilute solution; i is van't Hoff factor"],
+["Chemistry","Depression in freezing point","ΔT_f = iK_fm","Dilute solution"],
+["Chemistry","Osmotic pressure","π = iCRT","Dilute solution; T in kelvin"],
+["Chemistry","Nernst equation (298 K)","E = E° − (0.0591/n)log Q","Activities approximated by concentrations"],
+["Chemistry","Gibbs energy and equilibrium","ΔG° = −RT ln K","K is thermodynamic equilibrium constant"],
+["Chemistry","Gibbs energy (non-standard)","ΔG = ΔG° + RT ln Q","At constant temperature and pressure"],
+["Chemistry","First-order half-life","t₁/₂ = 0.693/k","First-order reaction"],
+["Chemistry","Arrhenius equation","k = Ae^(−Eₐ/RT)","Temperature dependence of rate constant"],
+["Chemistry","Bohr radius scaling","rₙ = a₀n²/Z","Hydrogen-like species"],
+["Chemistry","Bohr energy levels","Eₙ = −13.6 Z²/n² eV","Hydrogen-like species"],
+["Chemistry","de Broglie wavelength","λ = h/(mv)","Non-relativistic particle"],
+["Chemistry","Formal charge","FC = V − L − B/2","V valence electrons; L nonbonding; B bonding electrons"],
+["Chemistry","Bond order (MO theory)","BO = (N_b−N_a)/2","N_b bonding and N_a antibonding electrons"],
+["Mathematics","Arithmetic progression nth term","aₙ = a + (n−1)d","First term a; common difference d"],
+["Mathematics","Arithmetic progression sum","Sₙ = n/2[2a+(n−1)d]","First n terms"],
+["Mathematics","Geometric progression sum","Sₙ = a(1−rⁿ)/(1−r)","r ≠ 1; first n terms"],
+["Mathematics","Infinite geometric series","S∞ = a/(1−r)","Converges for |r| < 1"],
+["Mathematics","Binomial general term","Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳbʳ","For non-negative integer n"],
+["Mathematics","Quadratic roots","x = [−b ± √(b²−4ac)]/(2a)","For ax²+bx+c=0, a ≠ 0"],
+["Mathematics","Roots and coefficients","α+β = −b/a; αβ = c/a","For ax²+bx+c=0"],
+["Mathematics","Derivative of inverse function","(f⁻¹)'(y) = 1/f'(x)","y=f(x), locally invertible and f'(x) ≠ 0"],
+["Mathematics","Maxima/minima test","f'(c)=0; use f''(c)","f''(c)<0 local max; f''(c)>0 local min (when test applies)"],
+["Mathematics","Definite integral symmetry","∫₀ᵃ f(x)dx = ∫₀ᵃ f(a−x)dx","Useful substitution identity"],
+["Mathematics","Circle parametric point","(a cos θ, a sin θ)","Circle x²+y²=a²"],
+["Mathematics","Parabola parametric point","(at², 2at)","For y²=4ax"],
+["Mathematics","Ellipse parametric point","(a cos θ, b sin θ)","For x²/a²+y²/b²=1"],
+["Mathematics","Hyperbola parametric point","(a sec θ, b tan θ)","For x²/a²−y²/b²=1"],
+["Mathematics","3D distance","d=√[(x₂−x₁)²+(y₂−y₁)²+(z₂−z₁)²]","Distance between two points"],
+["Mathematics","Direction cosines","l²+m²+n²=1","For a line in 3D"],
+["Mathematics","Plane equation","ax+by+cz+d=0","Normal vector (a,b,c)"],
+["Mathematics","Line in symmetric form","(x−x₁)/l=(y−y₁)/m=(z−z₁)/n","Direction ratios l,m,n"]
+];
+function formulaChapter(f){const t=(f[1]+" "+f[3]).toLowerCase();const rules={Physics:[["Units & Measurements",/dimension|unit|error|significant/],["Kinematics",/kinematic|displacement|velocity|acceleration|projectile/],["Laws of Motion",/newton|friction|impulse|momentum|banked road/],["Work, Energy & Power",/work|energy|power|collision/],["Rotational Motion",/rotation|torque|angular|rolling|moment of inertia|axis theorem/],["Gravitation",/gravitation|escape|orbital|satellite|kepler/],["Properties of Solids & Liquids",/bernoulli|continuity|capillary|surface tension|viscosity|elastic|fluid/],["Thermal Physics",/heat|thermal|gas|carnot|adiabatic|rms speed|conduction|thermodynamic/],["Oscillations & Waves",/shm|oscillat|wave|sound|spring/],["Electrostatics & Capacitance",/electric field|coulomb|capacitance|gauss|potential/],["Current Electricity",/ohm|resist|drift|kirchhoff|electrical power/],["Magnetism",/magnetic|cyclotron|biot|ampere|lorentz/],["EMI & AC",/induced|faraday|lenz|impedance|alternating|ac /],["Optics",/lens|mirror|optical|fringe|interference|diffraction|young double/],["Modern Physics",/photoelectric|nuclear|radioactive|de broglie|bohr|semiconductor|binding/]],Chemistry:[["Some Basic Concepts & Stoichiometry",/mole|particle|molarity|molality|mole fraction|concentration/],["Atomic Structure",/bohr|de broglie|quantum|rydberg|atomic structure/],["Chemical Bonding",/bond|formal charge|hybrid|dipole|molecular orbital/],["Chemical Thermodynamics",/gibbs|enthalpy|entropy|thermochem|hess/],["Solutions",/raoult|boiling|freezing|osmotic|colligative/],["Equilibrium",/equilibrium|le chatelier|reaction quotient|gibbs energy and equilibrium/],["Ionic Equilibrium",/ph|poh|buffer|ka|kb|solubility product/],["Redox & Electrochemistry",/nernst|electrode|electrochem|cell potential|faraday/],["Chemical Kinetics",/rate|half-life|arrhenius|activation energy/],["Periodic Table & Inorganic Chemistry",/oxidation|periodic|electronegativity|electron affinity/]],Mathematics:[["Sets, Relations & Functions",/set|relation|function|inverse function/],["Complex Numbers & Quadratics",/complex|de moivre|roots of unity|quadratic|roots and coefficients/],["Matrices & Determinants",/matrix|determinant/],["Permutations & Combinations",/permutation|combination|factorial|counting/],["Binomial Theorem",/binomial/],["Sequences & Series",/progression|series|sum of first|sum of squares|sum of cubes/],["Limits, Continuity & Differentiability",/limit|continuity|derivative|d\(|differenti|tangent|slope/],["Integral Calculus",/integral|integration|area under|definite/],["Differential Equations",/differential equation/],["Coordinate Geometry",/line|circle|parabola|ellipse|hyperbola|distance formula|slope/],["3D Geometry",/3d|direction cosine|plane equation|symmetric form/],["Vectors",/vector|dot product|cross product|scalar triple/],["Probability & Statistics",/probability|bayes|variance|mean|expectation/]]};for(const [name,re] of rules[f[0]]||[])if(re.test(t))return name;return "General / Mixed"}
+function initFormulaChapters(){const sel=$("#formulaChapter");const names=[...new Set(formulas.map(formulaChapter))].sort();sel.innerHTML='<option value="All">All chapters</option>'+names.map(x=>`<option>${x}</option>`).join("")}
+function renderFormulas(){const q=$("#formulaSearch").value.toLowerCase(),sub=$("#formulaSubject").value,chapter=$("#formulaChapter").value;const arr=formulas.filter(f=>(sub==="All"||f[0]===sub)&&(chapter==="All"||formulaChapter(f)===chapter)&&f.join(" ").toLowerCase().includes(q));$("#formulaList").innerHTML=arr.map(f=>`<article class="formula"><div class="row between"><b>${f[1]}</b><span class="muted" style="font-size:11px">${f[0]} · ${formulaChapter(f)}</span></div><div class="eq">${f[2]}</div><div class="muted" style="font-size:12px">${f[3]}</div></article>`).join("")||'<div class="notice">No matching formulas found.</div>'}
+initFormulaChapters();$("#formulaSearch").oninput=renderFormulas;$("#formulaSubject").onchange=renderFormulas;$("#formulaChapter").onchange=renderFormulas;renderFormulas();
+
+// Analytics
+function renderAnalytics(){refreshStats();const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({key:dayKey(d),label:d.toLocaleDateString(undefined,{weekday:"short"}),m:minsFor(dayKey(d))})}const max=Math.max(1,...days.map(d=>d.m));$("#weeklyBars").innerHTML=days.map(d=>`<div class="bar-row"><span>${d.label}</span><div class="bar"><i style="width:${Math.min(100,d.m/max*100)}%"></i></div><b>${fmtMins(d.m)}</b></div>`).join("")}
+renderAnalytics();
+
+// Backup
+async function makeBackup(){const pad=await dbGet("roughPad");let padData=null;if(pad)padData=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(pad)});return {format:"jee-os-backup",version:1,createdAt:new Date().toISOString(),sessions,theme:localStorage.getItem("jee-theme")||"system",roughPad:padData}}
+function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$("#backupExport").onclick=async()=>download("jee-os-backup.json",JSON.stringify(await makeBackup()),"application/json");
+$("#backupImport").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=="jee-os-backup")throw Error("Not a JEE OS backup");sessions=Array.isArray(d.sessions)?d.sessions:[];saveSessions();if(d.theme)applyTheme(d.theme);if(d.roughPad){const blob=await (await fetch(d.roughPad)).blob();await dbSet("roughPad",blob);const img=new Image(),u=URL.createObjectURL(blob);img.onload=()=>{ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(u)};img.src=u}alert("Backup restored.")}catch(err){alert("Could not restore backup: "+err.message)}e.target.value=""};
+$("#clearData").onclick=async()=>{if(confirm("This permanently clears local study statistics, rough pad and app data. Continue?")){await dbDelAll();sessions=[];saveSessions();ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);await savePad();alert("Local app data cleared.")}};
+
+// GitHub sync — token kept only in runtime memory
+let ghToken="",ghConnected=false,syncTimer=null,lastSyncAt=0;
+const ghConfigKey="jee-gh-config";
+function getGhConfig(){return {owner:$("#ghOwner").value.trim(),repo:$("#ghRepo").value.trim(),branch:$("#ghBranch").value.trim()||"main",path:$("#ghPath").value.trim()||"jee-os-data.json"}}
+function saveGhConfig(){localStorage.setItem(ghConfigKey,JSON.stringify(getGhConfig()))}
+try{const c=JSON.parse(localStorage.getItem(ghConfigKey)||"{}");$("#ghOwner").value=c.owner||"";$("#ghRepo").value=c.repo||"";$("#ghBranch").value=c.branch||"main";$("#ghPath").value=c.path||"jee-os-data.json"}catch{}
+function syncStatus(s,kind=""){const el=$("#syncStatus");el.textContent=s;el.className="status "+kind}
+async function collectSyncData(){return {format:"jee-os-sync",version:1,updatedAt:localStorage.getItem("jee-local-updated")||new Date(0).toISOString(),sessions,theme:localStorage.getItem("jee-theme")||"system",roughPad:await makeBackup().then(x=>x.roughPad)}}
+async function githubRequest(method,url,body){const r=await fetch(url,{method,headers:{"Authorization":"Bearer "+ghToken,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.message||`GitHub API error ${r.status}`);return data}
+async function doSync(){if(!ghConnected||!ghToken)return;const c=getGhConfig();if(!c.owner||!c.repo)return;syncStatus("Syncing…");try{const base=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${c.path.split("/").map(encodeURIComponent).join("/")}`;let existing=null;try{existing=await githubRequest("GET",base+`?ref=${encodeURIComponent(c.branch)}`)}catch(e){if(!String(e.message).includes("Not Found"))throw e}let localUpdated=localStorage.getItem("jee-local-updated")||new Date(0).toISOString();let remote=null;if(existing?.content){try{remote=JSON.parse(decodeURIComponent(escape(atob(existing.content.replace(/\\n/g,"")))))}catch{throw Error("The remote data file is not valid JEE OS data")}}if(remote?.format==="jee-os-sync"){const merged=new Map();[...(remote.sessions||[]),...sessions].forEach(x=>merged.set(`${x.day}|${x.at||0}|${x.seconds}`,x));sessions=[...merged.values()].sort((a,b)=>(a.at||0)-(b.at||0));localStorage.setItem("jee-sessions",JSON.stringify(sessions));if(Date.parse(remote.updatedAt||0)>Date.parse(localUpdated)){if(remote.theme)applyTheme(remote.theme);if(remote.roughPad){const blob=await (await fetch(remote.roughPad)).blob();await dbSet("roughPad",blob);const url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url)};img.src=url}localUpdated=remote.updatedAt;localStorage.setItem("jee-local-updated",localUpdated)}refreshStats()}const data=await collectSyncData();data.updatedAt=new Date(Math.max(Date.parse(data.updatedAt)||0,Date.parse(remote?.updatedAt||0)||0,Date.now())).toISOString();localStorage.setItem("jee-local-updated",data.updatedAt);const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))));const body={message:"JEE OS automatic sync",content:encoded,branch:c.branch};if(existing?.sha)body.sha=existing.sha;await githubRequest("PUT",base,body);lastSyncAt=Date.now();syncStatus("Synced just now","good")}catch(e){syncStatus("Sync failed: "+e.message,"bad")}}
+function scheduleSync(){if(!ghConnected)return;clearTimeout(syncTimer);syncTimer=setTimeout(doSync,2500)}
+$("#connectGithub").onclick=async()=>{const c=getGhConfig(),token=$("#ghToken").value.trim();if(!c.owner||!c.repo||!token){alert("Enter the repository owner, repository name and token.");return}ghToken=token;saveGhConfig();try{const r=await githubRequest("GET",`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`);if(r.private!==true){if(!confirm("This repository is public. Continue anyway? A private repository is strongly recommended.")){ghToken="";return}}ghConnected=true;$("#ghToken").value="";syncStatus("Connected · auto-sync enabled","good");await doSync()}catch(e){ghToken="";ghConnected=false;syncStatus("Connection failed","bad");alert("GitHub connection failed: "+e.message)}};
+$("#syncNow").onclick=()=>doSync();$("#disconnectGithub").onclick=()=>{ghConnected=false;ghToken="";clearTimeout(syncTimer);syncStatus("Disconnected");$("#ghToken").value=""};
+window.addEventListener("online",()=>{if(ghConnected)doSync();$("#offlineState").textContent="Online"});window.addEventListener("offline",()=>{$("#offlineState").textContent="Offline — local tools available"});$("#offlineState").textContent=navigator.onLine?"Online":"Offline — local tools available";
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ghConnected&&Date.now()-lastSyncAt>30000)doSync()});
+
+// Settings modal
+$("#settingsBtn").addEventListener("contextmenu",e=>{e.preventDefault();$("#settingsModal").classList.add("open")});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
