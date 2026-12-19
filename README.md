@@ -54,3 +54,8 @@ Required files:
 ## Local use
 
 Open `index.html` in a modern browser. PWA installation and service-worker offline caching require HTTPS or localhost; GitHub Pages provides HTTPS.
+
+
+## Personal JEE + Quant Roadmap
+
+The Roadmap page includes the user's previously shared milestones (Class 10 half-yearly result, IOQM score and PW Elite JEE batch admission), a JEE Main + Advanced preparation checklist, quant-foundation topics and a longer-term quantitative developer / researcher pathway. Checkbox progress is stored in browser localStorage only; it is not synced or included in cloud services.

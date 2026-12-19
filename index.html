@@ -15,6 +15,8 @@
 @media(max-width:850px){.app{display:block}.sidebar{display:none}.main{padding:20px 15px 90px}.mobile-nav{display:flex;position:fixed;z-index:20;bottom:0;left:0;right:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);justify-content:space-around}.mobile-nav button{display:grid;justify-items:center;gap:2px;padding:7px 9px;font-size:10px;min-width:0}.mobile-nav .ico{font-size:19px}.span-8,.span-6,.span-4{grid-column:span 12}.tool-layout{grid-template-columns:1fr}.canvas-side{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:20px}.hero .time{font-size:34px}}
 @media(max-width:480px){.topbar h1{font-size:25px}.top-actions .label-hide{display:none}.hero{align-items:flex-start;flex-direction:column}.canvas-side{grid-template-columns:1fr}.periodic{grid-template-columns:repeat(18,36px)}.timer-value{font-size:55px}}
 @media(hover:none){button{ -webkit-tap-highlight-color:transparent}}
+
+.checklist-section{display:grid;gap:12px}.checklist-group{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.checklist-group h2{font-size:16px;margin:0 0 5px}.checklist-group p{font-size:12px;color:var(--muted);margin:0 0 12px}.check-items{display:grid;gap:8px}.check-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;background:var(--panel2);border-radius:10px;font-size:13px;line-height:1.45}.check-item input{margin-top:3px;accent-color:var(--accent2);width:16px;height:16px;flex:0 0 auto}.check-item.done span{text-decoration:line-through;color:var(--muted)}.check-progress{height:7px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:10px}.check-progress i{display:block;height:100%;width:0;background:var(--accent2);transition:width .2s}.achievement{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.achievement b{display:block;font-size:18px}.achievement small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -91,6 +93,53 @@
     <p class="footer-note">Chapter filters are a navigation aid; formula coverage is not an official syllabus checklist. Check the latest NTA/JEE Advanced syllabus and your coaching material. Conditions and sign conventions matter—read each note before applying a relation.</p>
   </section>
 
+  <section class="page" id="page-checklist">
+    <div class="notice" style="margin-bottom:14px"><strong>The long game.</strong> A personal roadmap from JEE preparation to becoming a quantitative developer or quantitative researcher. Tick items as you complete them; progress is saved only in this browser.</div>
+    <div class="checklist-section">
+      <div class="checklist-group">
+        <h2>Milestones already achieved</h2><p>These are the accomplishments you've previously shared.</p>
+        <div class="grid" style="margin-top:0">
+          <div class="achievement span-4"><b>94.8%</b><small>Class 10 half-yearly result</small></div>
+          <div class="achievement span-4"><b>42</b><small>IOQM score</small></div>
+          <div class="achievement span-4"><b>PW Elite</b><small>Admitted to the Elite JEE batch</small></div>
+        </div>
+      </div>
+      <div class="checklist-group"><div class="row between"><div><h2>JEE preparation — Main + Advanced</h2><p>Build concepts, accuracy and independent problem-solving.</p></div><span class="status" id="jeeProgressText">0 / 0</span></div><div class="check-items" id="jeeChecklist">
+        <label class="check-item"><input type="checkbox" data-check="jee-concepts"><span>Build strong fundamentals in Physics, Chemistry and Mathematics; keep NCERT-level concepts clear.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-syllabus"><span>Work through the complete current JEE Main and Advanced syllabus, chapter by chapter.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-lectures"><span>Attend and revise coaching lectures from the PW Elite JEE batch.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-independent"><span>Attempt problems independently before checking hints or solutions.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-advanced"><span>Gradually practise multi-concept and higher-difficulty JEE Advanced problems.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-main-speed"><span>Build JEE Main speed, accuracy and question-selection skills through timed practice.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-errors"><span>Maintain an error log: concept gap, calculation error, misread question or time-management issue.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-revision"><span>Use spaced revision for formulas, reactions, exceptions and previously difficult questions.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-mocks"><span>Take full-syllabus and part-syllabus mock tests when appropriate; analyse every test afterwards.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-weak"><span>Revisit weak chapters and unsolved questions until the underlying idea is clear.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="jee-health"><span>Protect sleep, breaks and sustainable study habits during preparation.</span></label>
+      </div><div class="check-progress"><i id="jeeProgressBar"></i></div></div>
+      <div class="checklist-group"><div class="row between"><div><h2>Quant foundations — start alongside JEE, lightly</h2><p>Keep this curious and sustainable; JEE remains the near-term priority.</p></div><span class="status" id="foundationProgressText">0 / 0</span></div><div class="check-items" id="foundationChecklist">
+        <label class="check-item"><input type="checkbox" data-check="qf-python"><span>Learn Python fundamentals and write small, readable programs.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="qf-probability"><span>Explore probability, counting, conditional probability and expected value after the relevant maths foundations.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="qf-linear"><span>Build intuition for vectors, matrices, linear algebra and eigenvalues.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="qf-calculus"><span>Deepen calculus, sequences, series and optimisation concepts.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="qf-statistics"><span>Learn descriptive statistics, distributions, variance, correlation and regression.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="qf-coding"><span>Practise problem-solving, algorithms and data structures when programming basics are comfortable.</span></label>
+      </div><div class="check-progress"><i id="foundationProgressBar"></i></div></div>
+      <div class="checklist-group"><div class="row between"><div><h2>Undergraduate roadmap — quantitative developer / researcher</h2><p>Long-term milestones; revisit and adapt as you learn more.</p></div><span class="status" id="careerProgressText">0 / 0</span></div><div class="check-items" id="careerChecklist">
+        <label class="check-item"><input type="checkbox" data-check="career-college"><span>Target a strong undergraduate programme in Computer Science, Mathematics, Statistics or a closely related field.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="career-cs"><span>Develop strong programming, data structures, algorithms, operating systems and computer systems knowledge.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="career-math"><span>Study probability, statistics, linear algebra, calculus, optimisation and numerical methods deeply.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="career-cpp"><span>Learn C++ and performance-aware programming for quantitative development.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="career-markets"><span>Learn market basics, financial instruments, trading mechanics and risk concepts without rushing into real-money trading.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="career-projects"><span>Build documented projects: simulations, statistical experiments, backtesting on historical data and data-analysis tools.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="career-research"><span>Read research papers gradually; learn to question assumptions, test results and communicate findings.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="career-internships"><span>Seek relevant research opportunities, internships, coding contests and quantitative-finance exposure when eligible.</span></label>
+        <label class="check-item"><input type="checkbox" data-check="career-role"><span>Prepare for quantitative developer or quantitative researcher roles with strong maths, coding and problem-solving fundamentals.</span></label>
+      </div><div class="check-progress"><i id="careerProgressBar"></i></div></div>
+    </div>
+    <p class="footer-note">This is a flexible learning roadmap, not a deadline-based scorecard. Quant roles differ: research tends to be more mathematically and statistically intensive, while development puts greater weight on software engineering and systems. Your interests can guide the balance over time.</p>
+  </section>
+
   <section class="page" id="page-focus">
     <div class="card" style="min-height:65vh;display:grid;place-items:center;text-align:center">
       <div style="width:min(100%,650px)"><div class="eyebrow">DEEP FOCUS</div><div class="timer-value" id="focusBigTimer">25:00</div><p class="muted" id="deepFocusStatus">Choose how long you want to focus. No breaks or cycle switching.</p><div class="timer-controls"><button class="btn primary" id="focusStart">Start timer</button><button class="btn" id="focusReset">Reset</button><button class="btn" id="exitFocus">Exit focus</button><button class="btn" id="fullscreenBtn">⛶ Fullscreen</button></div>
@@ -118,8 +167,8 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 // Remove legacy study-time tracking and GitHub-sync metadata from older builds.
 localStorage.removeItem("jee-sessions");localStorage.removeItem("jee-gh-config");localStorage.removeItem("jee-local-updated");
-const NAV=[["dashboard","⌂","Dashboard"],["timer","◷","Timer"],["rough","✎","Rough Pad"],["calculator","∑","Calculator"],["periodic","⚛","Periodic Table"],["formulas","π","Formulas"],["focus","⛶","Deep Focus"]];
-const TITLES={dashboard:"Dashboard",timer:"Pomodoro & Stopwatch",rough:"Infinite Rough Pad",calculator:"Scientific Calculator",periodic:"Periodic Table",formulas:"Formula Reference",focus:"Deep Focus",settings:"Settings"};
+const NAV=[["dashboard","⌂","Dashboard"],["timer","◷","Timer"],["rough","✎","Rough Pad"],["calculator","∑","Calculator"],["periodic","⚛","Periodic Table"],["formulas","π","Formulas"],["checklist","✓","Roadmap"],["focus","⛶","Deep Focus"]];
+const TITLES={dashboard:"Dashboard",timer:"Pomodoro & Stopwatch",rough:"Infinite Rough Pad",calculator:"Scientific Calculator",periodic:"Periodic Table",formulas:"Formula Reference",checklist:"JEE + Quant Roadmap",focus:"Deep Focus",settings:"Settings"};
 let currentPage="dashboard";
 function navBuild(){for(const id of ["sideNav","mobileNav"]){const el=$("#"+id);el.innerHTML=NAV.map(([key,ico,name])=>`<button data-page="${key}" class="${key===currentPage?"active":""}"><span class="ico">${ico}</span><span>${name}</span></button>`).join("")+(id==="sideNav"?'<button data-page="settings"><span class="ico">⚙</span><span>Settings</span></button>':'<button data-page="settings"><span class="ico">⚙</span><span>Settings</span></button>')}}
 function go(page){currentPage=page;$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageTitle").textContent=TITLES[page]||page;window.scrollTo(0,0);if(page==="rough")resizePadView();}
@@ -807,6 +856,22 @@ function initFormulaChapters(){const sel=$("#formulaChapter");const names=[...ne
 function renderFormulas(){const q=$("#formulaSearch").value.toLowerCase(),sub=$("#formulaSubject").value,chapter=$("#formulaChapter").value;const arr=formulas.filter(f=>(sub==="All"||f[0]===sub)&&(chapter==="All"||formulaChapter(f)===chapter)&&f.join(" ").toLowerCase().includes(q));$("#formulaList").innerHTML=arr.map(f=>`<article class="formula"><div class="row between"><b>${f[1]}</b><span class="muted" style="font-size:11px">${f[0]} · ${formulaChapter(f)}</span></div><div class="eq">${f[2]}</div><div class="muted" style="font-size:12px">${f[3]}</div></article>`).join("")||'<div class="notice">No matching formulas found.</div>'}
 initFormulaChapters();$("#formulaSearch").oninput=renderFormulas;$("#formulaSubject").onchange=renderFormulas;$("#formulaChapter").onchange=renderFormulas;renderFormulas();
 
+
+
+// Personal JEE + quantitative-finance roadmap checklist (saved locally only).
+const CHECK_KEY="jee-roadmap-checklist-v1";
+let checkState={};
+try{checkState=JSON.parse(localStorage.getItem(CHECK_KEY)||"{}")}catch{checkState={}}
+function renderChecklistProgress(){
+  for(const [group,label,bar] of [["jeeChecklist","jeeProgressText","jeeProgressBar"],["foundationChecklist","foundationProgressText","foundationProgressBar"],["careerChecklist","careerProgressText","careerProgressBar"]]){
+    const root=$("#"+group);if(!root)continue;const boxes=[...root.querySelectorAll('input[type="checkbox"]')];const done=boxes.filter(b=>b.checked).length;
+    $("#"+label).textContent=`${done} / ${boxes.length} completed`;
+    $("#"+bar).style.width=(boxes.length?done/boxes.length*100:0)+"%";
+    boxes.forEach(b=>b.closest(".check-item").classList.toggle("done",b.checked));
+  }
+}
+$$('#page-checklist input[data-check]').forEach(box=>{box.checked=!!checkState[box.dataset.check];box.addEventListener("change",()=>{checkState[box.dataset.check]=box.checked;localStorage.setItem(CHECK_KEY,JSON.stringify(checkState));renderChecklistProgress()})});
+renderChecklistProgress();
 
 // Backup
 async function makeBackup(){const pad=await dbGet("roughPad");let padData=null;if(pad)padData=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(pad)});return {format:"jee-os-backup",version:2,createdAt:new Date().toISOString(),theme:localStorage.getItem("jee-theme")||"system",roughPad:padData}}
