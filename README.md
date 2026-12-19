@@ -1,66 +1,56 @@
-# JEE OS — Minimal Study Companion
+# JEE OS — Local-first JEE Main + Advanced study companion
 
-A static, offline-friendly JEE study companion designed for iPad, laptop and mobile. Hosted with GitHub Pages.
+A lightweight, GitHub Pages-ready study companion for preparing for **JEE Main and JEE Advanced together**. It runs in the browser and keeps personal app data on the device.
 
-## Files
-- `index.html` — complete app
-- `manifest.webmanifest` — installable PWA metadata
-- `sw.js` — offline app-shell cache
-- `icon.svg` — app icon
+## Features
 
-## Deploy to GitHub Pages
-1. Create a GitHub repository (the website repository can be public).
-2. Upload all four files to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then save.
-6. Open the published Pages URL over HTTPS.
-7. On iPad, use Safari → Share → Add to Home Screen.
+- **Dashboard** with quick access to the main tools.
+- **Pomodoro timer, custom countdown and stopwatch**. The timer is only a clock: it does not log sessions, calculate total focused time, or generate consistency scores.
+- **Deep Focus** with its own duration setter and quick presets. It runs as one continuous countdown without automatically switching to breaks.
+- **Infinite-feeling Rough Pad** with pen, eraser, text, undo/redo, pan, zoom, autosave and PNG export.
+- **Scientific calculator** with DEG/RAD modes.
+- **118-element periodic table** with electron configurations, orbital box diagrams, shell distribution and selected JEE-relevant properties.
+- **458-formula reference bank** with Physics, Chemistry and Mathematics filters, chapter filters, search, and notes on conditions / applicability.
+- **System, light and dark appearance settings**.
+- **Local JSON backup and restore** for appearance and Rough Pad data.
+- **PWA / offline support** through a service worker.
 
-## Automatic GitHub data sync
-The app itself can sync supported data to a separate **private** repository:
-1. Create a private repository for your app data.
-2. Create a fine-grained personal access token limited to that repository, with **Contents: Read and write** permission.
-3. In JEE OS → Settings, enter owner, repository, branch, data path and token.
-4. Select **Connect & enable auto-sync**.
+## Formula reference coverage
 
-The token is held in JavaScript memory only and is not saved in localStorage. It must be entered again after a page reload. Automatic sync works while the app is open and the authenticated session is active. Focus sessions are merged across devices; the Rough Pad uses last-writer-wins, so avoid simultaneous edits on multiple devices. GitHub API sync requires internet access. Do not use a public repository for private study data.
+The current reference bank contains:
 
-## Storage and privacy
-- Rough Pad, preferences and focus statistics are stored locally in the browser.
-- Use **Export backup** regularly to create a portable JSON backup.
-- Import a backup from Settings.
-- GitHub sync sends supported data to the repository you configure.
-- No analytics or third-party account service is included.
+| Subject | Entries |
+|---|---:|
+| Physics | 216 |
+| Chemistry | 119 |
+| Mathematics | 123 |
+| **Total** | **458** |
 
-## Notes
-- The periodic table includes all 118 elements. Atomic masses are approximate reference values; isotope-specific values can vary. Shell distributions are simplified shell counts.
-- Formula Reference is a starter collection, not a replacement for coaching notes or the official syllabus.
-- Offline app-shell caching requires the site to be served over HTTPS or localhost. GitHub Pages provides HTTPS.
-- Browser storage may be cleared by the user or operating system; export backups periodically.
+The formula bank is a high-yield reference, not a claim that every line of the official JEE Main and Advanced syllabi is covered. Formula conditions, sign conventions, approximations and syllabus changes still matter. Use it alongside your coaching notes and the latest official syllabi.
 
+## Privacy and data
 
-## Expanded JEE reference tools
+- No account or login.
+- No GitHub data sync, cloud sync, token handling or external analytics.
+- No study-time tracking, total-focus tally, streak or consistency score.
+- Rough Pad data is stored locally in IndexedDB; appearance preference is stored in localStorage.
+- Export a backup before clearing browser site data or moving to another device.
 
-The Formula Reference now includes a larger searchable collection spanning Physics, Physical Chemistry, and Mathematics. The Periodic Table includes electron configurations, valence-shell details, orbital box diagrams, period/group/block, common oxidation states, and selected Pauling electronegativity values. For several heavy synthetic elements, configurations and properties are theoretical or approximate; an em dash means a value is not included in this compact reference. Verify numerical constants and syllabus coverage against your current coaching material/official JEE syllabus.
+## Deploy on GitHub Pages
 
+1. Download and extract the ZIP.
+2. Open the extracted `jee-os` folder.
+3. Upload the files **inside** that folder to the root of the GitHub Pages publishing folder (or preserve your repository's configured publishing path).
+4. Commit the changes and wait for the Pages deployment to finish.
+5. Open the published URL. The service worker uses network-first loading for HTML and an offline cache fallback.
 
-## Expanded JEE reference library
-- 253 searchable Physics, Chemistry and Mathematics formula/relation entries.
-- Subject and chapter filters; each entry includes a usage condition or sign/convention note where applicable.
-- Periodic table includes electron configurations, shell distributions, valence configurations, orbital-box diagrams and last-listed-subshell quantum-number information.
-- Selected elements also show curated atomic-radius, first-ionization-enthalpy, electron-gain-enthalpy and Pauling-electronegativity values, plus common oxidation states.
+Required files:
 
-### Reference-data limitations
-This is a compact revision aid, not a complete periodic-data database or an official syllabus checklist. Periodic-property values are supplied only for selected elements; atomic-radius definitions vary, and the electron-gain-enthalpy sign convention should be checked against the source used in class. Some oxidation-state entries are limited. Electron configurations for very heavy synthetic elements are predicted/approximate, and valence-electron counting for transition/f-block elements depends on context. Chapter labels are heuristic navigation labels, not official NTA unit mapping. Always verify syllabus coverage and numerical values against the latest official NTA/JEE Advanced syllabus, NCERT and your coaching material.
+- `index.html`
+- `manifest.webmanifest`
+- `sw.js`
+- `icon.svg`
 
-Official syllabus starting points:
-- NTA JEE Main portal: https://jeemain.nta.nic.in/
-- NTA JEE examinations page: https://www.nta.gov.in/exams/jee/
+## Local use
 
-
-### Timer and Deep Focus
-- Pomodoro timer includes quick duration presets and a custom hours/minutes/seconds setter.
-- Pomodoro focus, short-break, and long-break durations remain independently configurable.
-- Deep Focus has its own independent duration setter and presets; it runs as a single countdown without automatically switching into a break.
-- Stopwatch remains available as a separate timer mode.
+Open `index.html` in a modern browser. PWA installation and service-worker offline caching require HTTPS or localhost; GitHub Pages provides HTTPS.

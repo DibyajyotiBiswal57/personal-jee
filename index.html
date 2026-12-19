@@ -36,9 +36,7 @@
       <div class="card span-8"><div class="row between"><h2>Quick launch</h2><span class="muted" style="font-size:12px">No setup required</span></div><div class="quick-grid">
         <button class="quick" data-go="timer"><span>⏱</span><b>Focus timer</b></button><button class="quick" data-go="rough"><span>✎</span><b>Rough pad</b></button><button class="quick" data-go="calculator"><span>∑</span><b>Calculator</b></button><button class="quick" data-go="periodic"><span>⚛</span><b>Periodic table</b></button>
       </div></div>
-      <div class="card span-4"><h2>Today's focus</h2><div class="big-stat" id="todayFocus">0m</div><div class="muted">Tracked automatically while the focus timer runs.</div><div style="height:12px"></div><div class="row between"><span class="muted">Sessions today</span><strong id="todaySessions">0</strong></div></div>
       <div class="card span-6"><h2>Study tools</h2><div class="quick-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="quick" data-go="formulas"><span>π</span><b>Formula reference</b></button><button class="quick" data-go="focus"><span>⛶</span><b>Deep focus</b></button></div></div>
-      <div class="card span-6"><h2>Consistency</h2><div class="big-stat" id="streak">0 days</div><div class="muted">Consecutive days with at least one completed focus session.</div><div class="row between" style="margin-top:16px"><span class="muted">This week</span><strong id="weekFocus">0m</strong></div></div>
     </div>
   </section>
 
@@ -46,13 +44,13 @@
     <div class="grid">
       <div class="card span-8">
         <div class="tabs"><button class="tab active" data-timermode="pomodoro">Pomodoro</button><button class="tab" data-timermode="stopwatch">Stopwatch</button></div>
-        <div class="timer-face"><div class="eyebrow" id="timerLabel">FOCUS SESSION</div><div class="timer-value" id="timerValue">25:00</div><div class="muted" id="timerSub">Ready when you are. Pick a duration or use Pomodoro.</div>
-          <div class="timer-controls"><button class="btn primary" id="timerStart">Start focus</button><button class="btn" id="timerReset">Reset</button><button class="btn subtle" id="timerSkip">Skip break</button></div>
+        <div class="timer-face"><div class="eyebrow" id="timerLabel">FOCUS TIMER</div><div class="timer-value" id="timerValue">25:00</div><div class="muted" id="timerSub">A simple timer. No study-time totals or tracking.</div>
+          <div class="timer-controls"><button class="btn primary" id="timerStart">Start timer</button><button class="btn" id="timerReset">Reset</button><button class="btn subtle" id="timerSkip">Skip break</button></div>
         </div>
         <div class="notice" style="margin-top:8px"><strong>Quick start</strong><div class="row" style="margin-top:9px"><button class="btn subtle timer-preset" data-preset="15">15 min</button><button class="btn subtle timer-preset" data-preset="25">25 min</button><button class="btn subtle timer-preset" data-preset="45">45 min</button><button class="btn subtle timer-preset" data-preset="60">60 min</button></div></div>
         <div class="card" style="margin-top:12px;box-shadow:none"><h3>Set a custom timer</h3><div class="row"><label class="muted">Hours<input class="field small" id="timerHours" type="number" min="0" max="23" value="0"></label><label class="muted">Minutes<input class="field small" id="timerMinutes" type="number" min="0" max="59" value="25"></label><label class="muted">Seconds<input class="field small" id="timerSeconds" type="number" min="0" max="59" value="0"></label><button class="btn primary" id="applyTimerTime">Set time</button></div><p class="status">Your custom duration is separate from the Pomodoro focus and break settings.</p></div>
       </div>
-      <div class="card span-4"><h2>Timer settings</h2><label class="muted">Focus minutes<br><input class="field small" id="focusMins" type="number" min="1" max="180" value="25"></label><label class="muted">Short break minutes<br><input class="field small" id="breakMins" type="number" min="1" max="60" value="5"></label><label class="muted">Long break minutes<br><input class="field small" id="longMins" type="number" min="1" max="90" value="15"></label><label class="row"><input id="timerSound" type="checkbox" checked> Play sound at completion</label><div class="notice">Focus time is counted automatically only while a focus session is running.</div></div>
+      <div class="card span-4"><h2>Timer settings</h2><label class="muted">Focus minutes<br><input class="field small" id="focusMins" type="number" min="1" max="180" value="25"></label><label class="muted">Short break minutes<br><input class="field small" id="breakMins" type="number" min="1" max="60" value="5"></label><label class="muted">Long break minutes<br><input class="field small" id="longMins" type="number" min="1" max="90" value="15"></label><label class="row"><input id="timerSound" type="checkbox" checked> Play sound at completion</label><div class="notice">The timer is a utility only. It does not record or total your study time.</div></div>
     </div>
   </section>
 
@@ -88,24 +86,14 @@
   </section>
 
   <section class="page" id="page-formulas">
-    <div class="row between" style="margin-bottom:14px"><input class="field search" id="formulaSearch" placeholder="Search formulas or concepts…"><select class="field" id="formulaSubject"><option value="All">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select><select class="field" id="formulaChapter"><option value="All">All chapters</option></select></div>
+    <div style="margin-bottom:14px"><h2 style="margin:0 0 6px">JEE Main + Advanced formula bank</h2><p class="muted" style="margin:0 0 12px">Physics, Chemistry and Mathematics · chapter filters · conditions and usage notes</p><div class="row between"><input class="field search" id="formulaSearch" placeholder="Search formulas or concepts…"><select class="field" id="formulaSubject"><option value="All">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select><select class="field" id="formulaChapter"><option value="All">All chapters</option></select></div></div>
     <div class="formula-list" id="formulaList"></div>
     <p class="footer-note">Chapter filters are a navigation aid; formula coverage is not an official syllabus checklist. Check the latest NTA/JEE Advanced syllabus and your coaching material. Conditions and sign conventions matter—read each note before applying a relation.</p>
   </section>
 
-  <section class="page" id="page-analytics">
-    <div class="grid">
-      <div class="card span-4"><h2>Today</h2><div class="big-stat" id="analyticsToday">0m</div><span class="muted">Focus time</span></div>
-      <div class="card span-4"><h2>This week</h2><div class="big-stat" id="analyticsWeek">0m</div><span class="muted">Focus time</span></div>
-      <div class="card span-4"><h2>All time</h2><div class="big-stat" id="analyticsAll">0h</div><span class="muted">Focus time</span></div>
-      <div class="card span-12"><h2>Last 7 days</h2><div class="stat-bars" id="weeklyBars"></div></div>
-      <div class="card span-12"><h2>Sessions</h2><div class="muted" id="sessionCount">No completed sessions yet.</div></div>
-    </div>
-  </section>
-
   <section class="page" id="page-focus">
     <div class="card" style="min-height:65vh;display:grid;place-items:center;text-align:center">
-      <div style="width:min(100%,650px)"><div class="eyebrow">DEEP FOCUS</div><div class="timer-value" id="focusBigTimer">25:00</div><p class="muted" id="deepFocusStatus">Choose how long you want to focus. No breaks or cycle switching.</p><div class="timer-controls"><button class="btn primary" id="focusStart">Start focus</button><button class="btn" id="focusReset">Reset</button><button class="btn" id="exitFocus">Exit focus</button><button class="btn" id="fullscreenBtn">⛶ Fullscreen</button></div>
+      <div style="width:min(100%,650px)"><div class="eyebrow">DEEP FOCUS</div><div class="timer-value" id="focusBigTimer">25:00</div><p class="muted" id="deepFocusStatus">Choose how long you want to focus. No breaks or cycle switching.</p><div class="timer-controls"><button class="btn primary" id="focusStart">Start timer</button><button class="btn" id="focusReset">Reset</button><button class="btn" id="exitFocus">Exit focus</button><button class="btn" id="fullscreenBtn">⛶ Fullscreen</button></div>
       <div class="card" style="margin-top:22px;text-align:left;box-shadow:none"><h3>Set deep-focus duration</h3><p class="muted">This is independent of your Pomodoro focus and break lengths.</p><div class="row"><label class="muted">Hours<input class="field small" id="deepHours" type="number" min="0" max="23" value="0"></label><label class="muted">Minutes<input class="field small" id="deepMinutes" type="number" min="0" max="59" value="25"></label><label class="muted">Seconds<input class="field small" id="deepSeconds" type="number" min="0" max="59" value="0"></label><button class="btn primary" id="applyDeepTime">Set duration</button></div><div class="row" style="margin-top:12px"><button class="btn subtle deep-preset" data-preset="30">30 min</button><button class="btn subtle deep-preset" data-preset="60">1 hour</button><button class="btn subtle deep-preset" data-preset="90">1.5 hours</button><button class="btn subtle deep-preset" data-preset="120">2 hours</button></div></div></div>
     </div>
   </section>
@@ -113,12 +101,11 @@
   <section class="page" id="page-settings">
     <div class="grid">
       <div class="card span-6"><h2>Appearance</h2><select class="field" id="themeSelect" style="width:100%"><option value="system">Follow system</option><option value="dark">Dark</option><option value="light">Light</option></select><p class="muted">System appearance is the default.</p></div>
-      <div class="card span-6"><h2>Local backup</h2><p class="muted">Export your local settings, statistics and rough pad, or restore a previous backup.</p><div class="row"><button class="btn primary" id="backupExport">Export backup</button><label class="btn" for="backupImport" style="cursor:pointer">Import backup</label><input class="hidden" id="backupImport" type="file" accept="application/json"></div></div>
-      <div class="card span-12"><div class="row between"><div><h2>Automatic GitHub sync</h2><p class="muted">Sync supported app data to a private GitHub repository.</p></div><span class="status" id="syncStatus">Not connected</span></div><div class="notice">A fine-grained personal access token with Contents read/write permission is needed. The token is held in memory only and must be entered again after a page reload. Use a private repository. Do not share your token.</div><div class="grid" style="margin-top:12px"><div class="span-6"><label class="muted">GitHub username / organization<input class="field" id="ghOwner" placeholder="your-username" style="width:100%"></label></div><div class="span-6"><label class="muted">Repository name<input class="field" id="ghRepo" placeholder="jee-os-data" style="width:100%"></label></div><div class="span-6"><label class="muted">Branch<input class="field" id="ghBranch" value="main" style="width:100%"></label></div><div class="span-6"><label class="muted">Data file path<input class="field" id="ghPath" value="jee-os-data.json" style="width:100%"></label></div><div class="span-12"><label class="muted">Fine-grained GitHub token<input class="field" id="ghToken" type="password" autocomplete="off" placeholder="Paste token (kept in memory only)" style="width:100%"></label></div></div><div class="row"><button class="btn primary" id="connectGithub">Connect & enable auto-sync</button><button class="btn" id="syncNow">Sync now</button><button class="btn danger" id="disconnectGithub">Disconnect</button></div><p class="muted" style="font-size:12px">Auto-sync is debounced after local changes. Sync requires an internet connection and an active token session. Focus sessions are merged across devices; if the Rough Pad is edited on two devices before syncing, the most recently synced canvas wins.</p></div>
-      <div class="card span-12"><h2>About & privacy</h2><p class="muted">JEE OS stores data locally in this browser. GitHub sync is optional and sends the app's supported data to the repository you configure. No account or external analytics service is included.</p><button class="btn" id="clearData">Clear all local data</button></div>
+      <div class="card span-6"><h2>Local backup</h2><p class="muted">Export or restore your appearance settings and Rough Pad. Everything stays on this device unless you export a file yourself.</p><div class="row"><button class="btn primary" id="backupExport">Export backup</button><label class="btn" for="backupImport" style="cursor:pointer">Import backup</label><input class="hidden" id="backupImport" type="file" accept="application/json"></div></div>
+      <div class="card span-12"><h2>About & privacy</h2><p class="muted">JEE OS works locally in this browser. It has no account, cloud sync, GitHub connection, study-time tracking, consistency score or external analytics.</p><button class="btn" id="clearData">Clear locally saved Rough Pad data</button></div>
     </div>
   </section>
-  <p class="footer-note">JEE OS · Built for focus, not administration.</p>
+  <p class="footer-note">JEE OS · Offline-first, local-only study tools.</p>
 </main>
 </div>
 <nav class="mobile-nav" id="mobileNav"></nav>
@@ -129,11 +116,13 @@
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const NAV=[["dashboard","⌂","Dashboard"],["timer","◷","Timer"],["rough","✎","Rough Pad"],["calculator","∑","Calculator"],["periodic","⚛","Periodic Table"],["formulas","π","Formulas"],["analytics","▥","Analytics"],["focus","⛶","Deep Focus"]];
-const TITLES={dashboard:"Dashboard",timer:"Pomodoro & Stopwatch",rough:"Infinite Rough Pad",calculator:"Scientific Calculator",periodic:"Periodic Table",formulas:"Formula Reference",analytics:"Study Analytics",focus:"Deep Focus",settings:"Settings"};
+// Remove legacy study-time tracking and GitHub-sync metadata from older builds.
+localStorage.removeItem("jee-sessions");localStorage.removeItem("jee-gh-config");localStorage.removeItem("jee-local-updated");
+const NAV=[["dashboard","⌂","Dashboard"],["timer","◷","Timer"],["rough","✎","Rough Pad"],["calculator","∑","Calculator"],["periodic","⚛","Periodic Table"],["formulas","π","Formulas"],["focus","⛶","Deep Focus"]];
+const TITLES={dashboard:"Dashboard",timer:"Pomodoro & Stopwatch",rough:"Infinite Rough Pad",calculator:"Scientific Calculator",periodic:"Periodic Table",formulas:"Formula Reference",focus:"Deep Focus",settings:"Settings"};
 let currentPage="dashboard";
 function navBuild(){for(const id of ["sideNav","mobileNav"]){const el=$("#"+id);el.innerHTML=NAV.map(([key,ico,name])=>`<button data-page="${key}" class="${key===currentPage?"active":""}"><span class="ico">${ico}</span><span>${name}</span></button>`).join("")+(id==="sideNav"?'<button data-page="settings"><span class="ico">⚙</span><span>Settings</span></button>':'<button data-page="settings"><span class="ico">⚙</span><span>Settings</span></button>')}}
-function go(page){currentPage=page;$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageTitle").textContent=TITLES[page]||page;window.scrollTo(0,0);if(page==="rough")resizePadView();if(page==="analytics")renderAnalytics()}
+function go(page){currentPage=page;$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageTitle").textContent=TITLES[page]||page;window.scrollTo(0,0);if(page==="rough")resizePadView();}
 navBuild();document.addEventListener("click",e=>{const b=e.target.closest("[data-page],[data-go]");if(b){go(b.dataset.page||b.dataset.go)}});
 $("#dateLine").textContent=new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(new Date()).toUpperCase();
 function clock(){const d=new Date();$("#liveClock").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}clock();setInterval(clock,1000);
@@ -141,7 +130,7 @@ function clock(){const d=new Date();$("#liveClock").textContent=d.toLocaleTimeSt
 // Theme
 const themePref=localStorage.getItem("jee-theme")||"system";
 function applyTheme(v){localStorage.setItem("jee-theme",v);const actual=v==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):v;document.documentElement.dataset.theme=actual;$("#themeSelect").value=v}
-applyTheme(themePref);$("#themeSelect").value=themePref;$("#themeSelect").addEventListener("change",e=>{applyTheme(e.target.value);markLocalChange();scheduleSync()});$("#themeToggle").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");matchMedia("(prefers-color-scheme: light)").addEventListener?.("change",()=>{if((localStorage.getItem("jee-theme")||"system")==="system")applyTheme("system")});
+applyTheme(themePref);$("#themeSelect").value=themePref;$("#themeSelect").addEventListener("change",e=>{applyTheme(e.target.value)});$("#themeToggle").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");matchMedia("(prefers-color-scheme: light)").addEventListener?.("change",()=>{if((localStorage.getItem("jee-theme")||"system")==="system")applyTheme("system")});
 $("#settingsBtn").onclick=()=>go("settings");$("#goSettings").onclick=()=>{$("#settingsModal").classList.remove("open");go("settings")};$("#closeSettings").onclick=()=>$("#settingsModal").classList.remove("open");
 
 // IndexedDB storage
@@ -150,30 +139,22 @@ function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open
 async function dbGet(key){const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction("data").objectStore("data").get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function dbSet(key,val){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction("data","readwrite");tx.objectStore("data").put(val,key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
 async function dbDelAll(){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction("data","readwrite");tx.objectStore("data").clear();tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
-let sessions=JSON.parse(localStorage.getItem("jee-sessions")||"[]");
-function markLocalChange(){localStorage.setItem("jee-local-updated",new Date().toISOString())}
-function saveSessions(){localStorage.setItem("jee-sessions",JSON.stringify(sessions));markLocalChange();refreshStats();scheduleSync()}
-function dayKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function minsFor(date){return sessions.filter(s=>s.day===date).reduce((a,s)=>a+s.seconds,0)/60}
-function fmtMins(m){m=Math.round(m);return m<60?`${m}m`:`${Math.floor(m/60)}h ${m%60}m`}
-function refreshStats(){const today=dayKey(),todayS=sessions.filter(s=>s.day===today);$("#todayFocus").textContent=fmtMins(minsFor(today));$("#todaySessions").textContent=todayS.length;let week=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);week+=minsFor(dayKey(d))}$("#weekFocus").textContent=fmtMins(week);let streak=0;for(let i=0;i<365;i++){const d=new Date();d.setDate(d.getDate()-i);if(minsFor(dayKey(d))>0)streak++;else if(i>0)break}$("#streak").textContent=streak+" days";$("#analyticsToday").textContent=fmtMins(minsFor(today));$("#analyticsWeek").textContent=fmtMins(week);$("#analyticsAll").textContent=fmtMins(sessions.reduce((a,s)=>a+s.seconds,0)/60/60)+"h";$("#sessionCount").textContent=`${sessions.length} completed focus session${sessions.length===1?"":"s"}.`}
-refreshStats();
 
 // Timer
-let timerMode="pomodoro",timerState="idle",timerKind="focus",remaining=25*60,elapsed=0,lastTick=0,interval=null,focusStartedAt=null,deepFocusDuration=25*60,deepFocusActive=false;
+let timerMode="pomodoro",timerState="idle",timerKind="focus",remaining=25*60,elapsed=0,lastTick=0,interval=null,deepFocusDuration=25*60,deepFocusActive=false;
 function settingsMins(id,def){const n=Number($(id).value);return Number.isFinite(n)&&n>0?Math.min(180,n):def}
 function durationFor(kind){return (kind==="focus"?settingsMins("#focusMins",25):kind==="short"?settingsMins("#breakMins",5):settingsMins("#longMins",15))*60}
 function timeText(sec){sec=Math.max(0,Math.floor(sec));return `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`}
-function renderTimer(){const val=timerMode==="stopwatch"?timeText(elapsed):timeText(remaining);$("#timerValue").textContent=val;$("#focusBigTimer").textContent=val;$("#timerLabel").textContent=timerMode==="stopwatch"?"STOPWATCH":timerKind==="focus"?"FOCUS SESSION":timerKind==="short"?"SHORT BREAK":"LONG BREAK";$("#timerSub").textContent=timerState==="running"?"Session in progress":timerState==="paused"?"Paused":"Ready when you are";$("#timerStart").textContent=timerState==="running"?"Pause":timerState==="paused"?"Resume":timerMode==="stopwatch"?"Start stopwatch":"Start focus";$("#focusStart").textContent=timerState==="running"?"Pause":timerState==="paused"?"Resume":"Start deep focus";$("#deepFocusStatus").textContent=timerState==="running"?"Deep focus is running. Stay with one task.":timerState==="paused"?"Paused. Resume whenever you're ready.":"Choose a duration, then start. No Pomodoro breaks or automatic cycle switching."}
+function renderTimer(){const val=timerMode==="stopwatch"?timeText(elapsed):timeText(remaining);$("#timerValue").textContent=val;$("#focusBigTimer").textContent=val;$("#timerLabel").textContent=timerMode==="stopwatch"?"STOPWATCH":timerKind==="focus"?"FOCUS TIMER":timerKind==="short"?"SHORT BREAK":"LONG BREAK";$("#timerSub").textContent=timerState==="running"?"Session in progress":timerState==="paused"?"Paused":"Ready when you are";$("#timerStart").textContent=timerState==="running"?"Pause":timerState==="paused"?"Resume":timerMode==="stopwatch"?"Start stopwatch":"Start timer";$("#focusStart").textContent=timerState==="running"?"Pause":timerState==="paused"?"Resume":"Start timer";$("#deepFocusStatus").textContent=timerState==="running"?"Timer is running.":timerState==="paused"?"Paused. Resume whenever you're ready.":"Choose a duration, then start. No tracking or automatic cycle switching."}
 function beep(){if(!$("#timerSound").checked)return;try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5)}catch{}}
-function finishFocus(){if(timerKind==="focus"&&focusStartedAt){const seconds=Math.max(1,Math.round((Date.now()-focusStartedAt)/1000));sessions.push({day:dayKey(),seconds,at:Date.now()});saveSessions();focusStartedAt=null}beep();if(timerKind==="focus"){timerKind="short";remaining=durationFor("short")}else{timerKind="focus";remaining=durationFor("focus")}timerState="idle";renderTimer()}
-function tick(){if(timerState!=="running")return;const now=Date.now();if(timerMode==="stopwatch"){elapsed+=Math.max(0,(now-lastTick)/1000);lastTick=now}else{const delta=Math.max(0,(now-lastTick)/1000);remaining-=delta;lastTick=now;if(remaining<=0){remaining=0;if(timerKind==="focus"&&focusStartedAt){sessions.push({day:dayKey(),seconds:Math.max(1,Math.round((Date.now()-focusStartedAt)/1000)),at:Date.now()});saveSessions();focusStartedAt=null}beep();timerState="idle";if(deepFocusActive){deepFocusActive=false}else{timerKind=timerKind==="focus"?"short":"focus";remaining=durationFor(timerKind)}}}renderTimer()}
-function startTimer(){if(timerState==="running"){timerState="paused";if(timerKind==="focus"&&focusStartedAt){sessions.push({day:dayKey(),seconds:Math.max(1,Math.round((Date.now()-focusStartedAt)/1000)),at:Date.now()});saveSessions();focusStartedAt=null}}else{if(timerState==="idle"&&timerKind==="focus")focusStartedAt=Date.now();else if(timerState==="paused"&&timerKind==="focus")focusStartedAt=Date.now();timerState="running";lastTick=Date.now();clearInterval(interval);interval=setInterval(tick,250)}renderTimer()}
+function finishFocus(){beep();timerState="idle";if(deepFocusActive){deepFocusActive=false}else{timerKind=timerKind==="focus"?"short":"focus";remaining=durationFor(timerKind)}renderTimer()}
+function tick(){if(timerState!=="running")return;const now=Date.now();if(timerMode==="stopwatch"){elapsed+=Math.max(0,(now-lastTick)/1000);lastTick=now}else{const delta=Math.max(0,(now-lastTick)/1000);remaining-=delta;lastTick=now;if(remaining<=0){remaining=0;beep();timerState="idle";if(deepFocusActive){deepFocusActive=false}else{timerKind=timerKind==="focus"?"short":"focus";remaining=durationFor(timerKind)}}}renderTimer()}
+function startTimer(){if(timerState==="running"){timerState="paused";}else{timerState="running";lastTick=Date.now();clearInterval(interval);interval=setInterval(tick,250)}renderTimer()}
 function readDuration(prefix){const h=Math.max(0,Math.min(23,Number($("#"+prefix+"Hours").value)||0)),m=Math.max(0,Math.min(59,Number($("#"+prefix+"Minutes").value)||0)),s=Math.max(0,Math.min(59,Number($("#"+prefix+"Seconds").value)||0));return h*3600+m*60+s}
-function applyCustomDuration(prefix,deep=false){const seconds=readDuration(prefix);if(seconds<1){alert("Set a duration of at least one second.");return}if(timerState==="running"){alert("Pause the timer before changing its duration.");return}timerMode="pomodoro";timerKind="focus";remaining=seconds;elapsed=0;timerState="idle";focusStartedAt=null;deepFocusActive=deep;clearInterval(interval);$$('[data-timermode]').forEach(b=>b.classList.toggle('active',b.dataset.timermode==="pomodoro"));renderTimer()}
+function applyCustomDuration(prefix,deep=false){const seconds=readDuration(prefix);if(seconds<1){alert("Set a duration of at least one second.");return}if(timerState==="running"){alert("Pause the timer before changing its duration.");return}timerMode="pomodoro";timerKind="focus";remaining=seconds;elapsed=0;timerState="idle";deepFocusActive=deep;clearInterval(interval);$$('[data-timermode]').forEach(b=>b.classList.toggle('active',b.dataset.timermode==="pomodoro"));renderTimer()}
 function setPreset(minutes,deep=false){if(deep){deepFocusDuration=minutes*60;$("#deepHours").value=Math.floor(minutes/60);$("#deepMinutes").value=minutes%60;$("#deepSeconds").value=0;applyCustomDuration("deep",true)}else{$("#timerHours").value=0;$("#timerMinutes").value=minutes;$("#timerSeconds").value=0;applyCustomDuration("timer",false)}}
-function resetTimer(){clearInterval(interval);timerState="idle";timerKind="focus";remaining=deepFocusActive?deepFocusDuration:durationFor("focus");elapsed=0;focusStartedAt=null;renderTimer()}
-$("#timerStart").onclick=()=>{deepFocusActive=false;startTimer()};$("#focusStart").onclick=()=>{deepFocusActive=true;startTimer()};$("#timerReset").onclick=resetTimer;$("#focusReset").onclick=resetTimer;$("#applyTimerTime").onclick=()=>applyCustomDuration("timer",false);$("#applyDeepTime").onclick=()=>{deepFocusDuration=readDuration("deep");applyCustomDuration("deep",true)};$$('.timer-preset').forEach(b=>b.onclick=()=>setPreset(Number(b.dataset.preset),false));$$('.deep-preset').forEach(b=>b.onclick=()=>setPreset(Number(b.dataset.preset),true));$("#timerSkip").onclick=()=>{if(timerKind==="focus"&&focusStartedAt){sessions.push({day:dayKey(),seconds:Math.max(1,Math.round((Date.now()-focusStartedAt)/1000)),at:Date.now()});saveSessions();focusStartedAt=null}timerKind=timerKind==="focus"?"short":"focus";remaining=durationFor(timerKind);timerState="idle";renderTimer()};
+function resetTimer(){clearInterval(interval);timerState="idle";timerKind="focus";remaining=deepFocusActive?deepFocusDuration:durationFor("focus");elapsed=0;renderTimer()}
+$("#timerStart").onclick=()=>{deepFocusActive=false;startTimer()};$("#focusStart").onclick=()=>{deepFocusActive=true;startTimer()};$("#timerReset").onclick=resetTimer;$("#focusReset").onclick=resetTimer;$("#applyTimerTime").onclick=()=>applyCustomDuration("timer",false);$("#applyDeepTime").onclick=()=>{deepFocusDuration=readDuration("deep");applyCustomDuration("deep",true)};$$('.timer-preset').forEach(b=>b.onclick=()=>setPreset(Number(b.dataset.preset),false));$$('.deep-preset').forEach(b=>b.onclick=()=>setPreset(Number(b.dataset.preset),true));$("#timerSkip").onclick=()=>{timerKind=timerKind==="focus"?"short":"focus";remaining=durationFor(timerKind);timerState="idle";renderTimer()};
 $$("[data-timermode]").forEach(b=>b.onclick=()=>{timerMode=b.dataset.timermode;$$("[data-timermode]").forEach(x=>x.classList.toggle("active",x===b));resetTimer();renderTimer()});
 ["#focusMins","#breakMins","#longMins"].forEach(id=>$(id).addEventListener("change",()=>{if(timerState==="idle"&&timerKind==="focus"&&!deepFocusActive)remaining=durationFor("focus");renderTimer()}));renderTimer();
 $("#exitFocus").onclick=()=>go("dashboard");$("#fullscreenBtn").onclick=()=>{const el=$("#page-focus .card");if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
@@ -194,7 +175,7 @@ function pointerMove(e){if(!pointers.has(e.pointerId))return;pointers.set(e.poin
 function pointerUp(e){pointers.delete(e.pointerId);if(pointers.size<2)gesture=null;if(drawing){drawing=false;ctx.closePath();schedulePadSave()} }
 canvas.addEventListener("pointerdown",pointerDown);canvas.addEventListener("pointermove",pointerMove);canvas.addEventListener("pointerup",pointerUp);canvas.addEventListener("pointercancel",pointerUp);canvas.addEventListener("lostpointercapture",pointerUp);
 function schedulePadSave(){clearTimeout(schedulePadSave.t);schedulePadSave.t=setTimeout(savePad,500)}
-async function savePad(){try{const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));await dbSet("roughPad",blob);markLocalChange();$("#padStatus").textContent="Saved locally";scheduleSync()}catch{$("#padStatus").textContent="Save failed"}}
+async function savePad(){try{const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));await dbSet("roughPad",blob);$("#padStatus").textContent="Saved locally"}catch{$("#padStatus").textContent="Save failed"}}
 async function loadPad(){const blob=await dbGet("roughPad");if(blob){const url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url)};img.src=url}}
 loadPad();
 $("#penTool").onclick=()=>{tool="pen";$("#penTool").classList.add("primary");$("#eraserTool").classList.remove("primary")};$("#eraserTool").onclick=()=>{tool="eraser";$("#eraserTool").classList.add("primary");$("#penTool").classList.remove("primary")};$("#textTool").onclick=()=>{tool="text";openTextModal()};$("#penWidth").oninput=e=>penWidth=Number(e.target.value);
@@ -614,39 +595,225 @@ const formulas=[
 ["Mathematics","3D distance","d=√[(x₂−x₁)²+(y₂−y₁)²+(z₂−z₁)²]","Distance between two points"],
 ["Mathematics","Direction cosines","l²+m²+n²=1","For a line in 3D"],
 ["Mathematics","Plane equation","ax+by+cz+d=0","Normal vector (a,b,c)"],
-["Mathematics","Line in symmetric form","(x−x₁)/l=(y−y₁)/m=(z−z₁)/n","Direction ratios l,m,n"]
+["Mathematics","Line in symmetric form","(x−x₁)/l=(y−y₁)/m=(z−z₁)/n","Direction ratios l,m,n"],
+["Physics", "Average velocity", "v_avg = Δx/Δt", "Displacement divided by elapsed time; distinguish from average speed."],
+["Physics", "Relative velocity", "v_A/B = v_A − v_B", "Vector relation; choose a consistent reference frame."],
+["Physics", "Projectile range", "R = u² sin 2θ/g", "Same launch and landing level; no air resistance."],
+["Physics", "Projectile maximum height", "H = u² sin²θ/(2g)", "Launch from the reference level; no air resistance."],
+["Physics", "Projectile time of flight", "T = 2u sin θ/g", "Same launch and landing level."],
+["Physics", "Centripetal acceleration", "a_c = v²/r = ω²r", "Directed towards the centre."],
+["Physics", "Centripetal force", "F_c = mv²/r = mω²r", "Net radial force, not an additional force."],
+["Physics", "Friction limiting value", "f_s,max = μ_s N", "Static friction adjusts up to this limit."],
+["Physics", "Kinetic friction", "f_k = μ_k N", "Approximate dry-friction model."],
+["Physics", "Impulse-momentum theorem", "J = ∫F dt = Δp", "Area under force-time graph."],
+["Physics", "Centre of mass", "r_cm = Σmᵢrᵢ/Σmᵢ", "For discrete particles."],
+["Physics", "Work-energy theorem", "W_net = ΔK", "Net work equals change in kinetic energy."],
+["Physics", "Power", "P = dW/dt = F·v", "Instantaneous power."],
+["Physics", "Potential energy near Earth", "U = mgh", "Constant g and small height range."],
+["Physics", "Spring potential energy", "U = ½kx²", "Ideal Hooke's-law spring."],
+["Physics", "Coefficient of restitution", "e = relative speed of separation / relative speed of approach", "Along the line of impact; 0 ≤ e ≤ 1 for ordinary passive collisions."],
+["Physics", "Angular kinematics", "ω = ω₀ + αt", "Constant angular acceleration."],
+["Physics", "Angular displacement", "θ = ω₀t + ½αt²", "Constant angular acceleration."],
+["Physics", "Angular velocity relation", "ω² = ω₀² + 2αθ", "Constant angular acceleration."],
+["Physics", "Rotational work", "W = ∫τ dθ", "For constant torque, W = τθ."],
+["Physics", "Rotational power", "P = τω", "Torque and angular velocity along the same axis."],
+["Physics", "Rolling kinetic energy", "K = ½Mv_cm² + ½I_cmω²", "Rigid body rolling without slipping."],
+["Physics", "Gravitational potential energy", "U = −GMm/r", "Zero at infinity."],
+["Physics", "Gravitational field", "g(r) = GM/r²", "Outside a spherically symmetric mass."],
+["Physics", "Gravitational potential", "V = −GM/r", "Outside spherical mass; zero at infinity."],
+["Physics", "Spring combination (series)", "1/k_eq = Σ(1/kᵢ)", "Ideal springs in series."],
+["Physics", "Spring combination (parallel)", "k_eq = Σkᵢ", "Ideal springs in parallel."],
+["Physics", "Stress and strain", "Y = (F/A)/(ΔL/L)", "Young's modulus in the linear elastic region."],
+["Physics", "Surface tension energy", "W = TΔA", "For increase in surface area; account for both surfaces of a film."],
+["Physics", "Excess pressure in liquid drop", "ΔP = 2T/r", "Single liquid-gas interface."],
+["Physics", "Excess pressure in soap bubble", "ΔP = 4T/r", "Two liquid-gas interfaces."],
+["Physics", "Viscous terminal speed (Stokes)", "v_t = 2r²(ρ_s−ρ_f)g/(9η)", "Small sphere, laminar flow, low Reynolds number."],
+["Physics", "Equation of state", "PV = nRT", "Ideal gas."],
+["Physics", "Kinetic theory pressure", "P = ⅓ρ c_rms²", "Ideal gas; isotropic molecular motion."],
+["Physics", "RMS speed", "c_rms = √(3RT/M)", "Molar mass M in kg mol⁻¹."],
+["Physics", "Mean translational kinetic energy", "⟨K⟩ = 3k_BT/2", "Per molecule of an ideal gas."],
+["Physics", "First law of thermodynamics", "Q = ΔU + W", "W is work done by the system."],
+["Physics", "Isothermal work (ideal gas)", "W = nRT ln(V₂/V₁)", "Reversible isothermal process."],
+["Physics", "Mayer's relation", "C_P − C_V = R", "Per mole of an ideal gas."],
+["Physics", "Adiabatic temperature-volume relation", "TV^(γ−1) = constant", "Reversible adiabatic ideal-gas process."],
+["Physics", "Simple harmonic motion displacement", "x = A cos(ωt+φ)", "Choice of sine/cosine depends on initial conditions."],
+["Physics", "SHM acceleration", "a = −ω²x", "Acceleration directed towards equilibrium."],
+["Physics", "SHM spring period", "T = 2π√(m/k)", "Ideal mass-spring oscillator."],
+["Physics", "Simple pendulum period", "T = 2π√(l/g)", "Small oscillations; light inextensible string."],
+["Physics", "Wave speed", "v = νλ", "Periodic wave."],
+["Physics", "String wave speed", "v = √(T/μ)", "Tension T; linear mass density μ."],
+["Physics", "Beat frequency", "f_beat = |f₁−f₂|", "Two close frequencies."],
+["Physics", "Doppler effect (sound)", "f' = f(v ± v_o)/(v ∓ v_s)", "Choose signs for motion towards/away; v is sound speed."],
+["Physics", "Coulomb's law", "F = (1/4πε₀)|q₁q₂|/r²", "Vacuum; vector direction along line joining charges."],
+["Physics", "Electric field of point charge", "E = (1/4πε₀)q/r²", "Radial field; sign determines direction."],
+["Physics", "Electric potential of point charge", "V = (1/4πε₀)q/r", "Zero at infinity."],
+["Physics", "Electric dipole moment", "p = q(2a)", "Magnitude for charges ±q separated by 2a."],
+["Physics", "Dipole torque", "τ = pE sin θ", "Uniform electric field."],
+["Physics", "Dipole potential energy", "U = −pE cos θ", "Uniform electric field."],
+["Physics", "Gauss law", "∮E·dA = q_enclosed/ε₀", "Closed surface; use symmetry to obtain E."],
+["Physics", "Parallel plate capacitance", "C = ε₀A/d", "Vacuum/air, neglect edge effects."],
+["Physics", "Capacitor energy", "U = ½CV² = Q²/(2C) = ½QV", "Linear capacitor."],
+["Physics", "Capacitors in series", "1/C_eq = Σ(1/Cᵢ)", "Same charge on each capacitor."],
+["Physics", "Capacitors in parallel", "C_eq = ΣCᵢ", "Same potential difference."],
+["Physics", "Drift current", "I = neAv_d", "Single carrier type; n number density."],
+["Physics", "Resistance of wire", "R = ρL/A", "Uniform material and temperature."],
+["Physics", "Temperature dependence of resistance", "R_T = R₀[1+α(T−T₀)]", "Approximate linear relation over a limited temperature range."],
+["Physics", "Resistors in series", "R_eq = ΣRᵢ", "Same current."],
+["Physics", "Resistors in parallel", "1/R_eq = Σ(1/Rᵢ)", "Same potential difference."],
+["Physics", "Electrical power", "P = VI = I²R = V²/R", "Resistive circuit element."],
+["Physics", "Wheatstone bridge balance", "P/Q = R/S", "At balance, galvanometer current is zero."],
+["Physics", "Magnetic force on charge", "F = qvB sin θ", "Magnitude; vector form q(v×B)."],
+["Physics", "Magnetic force on wire", "F = BIL sin θ", "Straight current segment in uniform field."],
+["Physics", "Charged particle orbit radius", "r = mv/(|q|B)", "Velocity perpendicular to uniform magnetic field."],
+["Physics", "Cyclotron frequency", "f = |q|B/(2πm)", "Non-relativistic motion."],
+["Physics", "Field at centre of circular loop", "B = μ₀NI/(2R)", "N-turn circular coil."],
+["Physics", "Long solenoid field", "B = μ₀nI", "Ideal long solenoid; n turns per unit length."],
+["Physics", "Force per unit length between wires", "F/L = μ₀I₁I₂/(2πd)", "Long parallel wires separated by d."],
+["Physics", "Magnetic dipole torque", "τ = NIAB sin θ", "Planar coil in uniform magnetic field."],
+["Physics", "Magnetic flux", "Φ_B = BA cos θ", "Uniform field through a flat area."],
+["Physics", "Inductor energy", "U = ½LI²", "Ideal inductor."],
+["Physics", "Inductive reactance", "X_L = ωL", "Ideal inductor in AC."],
+["Physics", "Capacitive reactance", "X_C = 1/(ωC)", "Ideal capacitor in AC."],
+["Physics", "Resonance in series LCR", "ω₀ = 1/√(LC)", "At resonance, impedance is R."],
+["Physics", "Transformer relation", "V_s/V_p = N_s/N_p", "Ideal transformer."],
+["Physics", "Lens maker formula", "1/f = (μ−1)(1/R₁−1/R₂)", "Thin lens in air; Cartesian sign convention."],
+["Physics", "Thin lens formula", "1/v − 1/u = 1/f", "Cartesian sign convention."],
+["Physics", "Spherical mirror formula", "1/v + 1/u = 1/f", "Cartesian sign convention."],
+["Physics", "Magnification (lens)", "m = v/u = h_i/h_o", "Sign convention matters."],
+["Physics", "Prism at minimum deviation", "μ = sin[(A+δ_m)/2]/sin(A/2)", "Prism in air."],
+["Physics", "Critical angle", "sin C = n₂/n₁", "n₁ > n₂; incidence in denser medium."],
+["Physics", "Single-slit minima", "a sin θ = mλ", "m = ±1, ±2,…; Fraunhofer diffraction."],
+["Physics", "Diffraction grating maxima", "d sin θ = mλ", "Normal incidence; grating spacing d."],
+["Physics", "Relativistic energy", "E² = (pc)² + (mc²)²", "Special relativity."],
+["Physics", "Mass-energy equivalence", "E = mc²", "Rest energy."],
+["Physics", "Radioactive decay", "N = N₀e^(−λt)", "Single decay constant."],
+["Physics", "Radioactive activity", "A = λN", "Instantaneous activity."],
+["Physics", "Nuclear binding energy", "B = Δmc²", "Mass defect Δm."],
+["Physics", "de Broglie wavelength (accelerated charge)", "λ = h/√(2mqV)", "Non-relativistic particle accelerated from rest through potential V."],
+["Physics", "Photon momentum", "p = h/λ = E/c", "Photon in vacuum."],
+["Physics", "Logic gate NAND", "Y = overline(A·B)", "Universal gate; output is NOT-AND."],
+["Chemistry", "Mole number", "n = m/M", "Mass m and molar mass M."],
+["Chemistry", "Ideal gas density", "d = PM/RT", "Ideal gas; M is molar mass."],
+["Chemistry", "Molarity after dilution", "M₁V₁ = M₂V₂", "No solute loss; volumes in consistent units."],
+["Chemistry", "Molality", "m = n_solute/kg_solvent", "Temperature-independent concentration unit."],
+["Chemistry", "Normality relation", "N = M × n-factor", "n-factor depends on the reaction."],
+["Chemistry", "Limiting reagent yield", "% yield = (actual/theoretical)×100", "Use balanced stoichiometry."],
+["Chemistry", "Equivalent mass", "E = molar mass/n-factor", "Reaction-specific n-factor."],
+["Chemistry", "Empirical formula multiplier", "k = molecular molar mass/empirical formula mass", "Molecular formula = (empirical formula)ₖ."],
+["Chemistry", "Dalton partial pressure", "P_total = ΣPᵢ", "Ideal gas mixture."],
+["Chemistry", "Graham's law", "r₁/r₂ = √(M₂/M₁)", "Effusion/diffusion rate under comparable conditions."],
+["Chemistry", "Most probable speed", "u_mp = √(2RT/M)", "Maxwell distribution for ideal gas."],
+["Chemistry", "Average speed", "u_avg = √(8RT/πM)", "Maxwell distribution for ideal gas."],
+["Chemistry", "Compressibility factor", "Z = PV/(nRT)", "Z=1 for ideal gas; deviations for real gases."],
+["Chemistry", "van der Waals equation", "(P+an²/V²)(V−nb)=nRT", "Real gas; a,b are gas-specific."],
+["Chemistry", "Critical temperature (van der Waals)", "T_c = 8a/(27Rb)", "For van der Waals gas."],
+["Chemistry", "First law (chemistry sign convention)", "ΔU = q + w", "w is work done on the system."],
+["Chemistry", "Expansion work at constant external pressure", "w = −P_extΔV", "Chemistry sign convention."],
+["Chemistry", "Entropy change (reversible)", "dS = δq_rev/T", "State function definition."],
+["Chemistry", "Gibbs energy", "ΔG = ΔH − TΔS", "At constant temperature."],
+["Chemistry", "Relation between Kp and Kx", "K_p = K_x P^Δn_g", "Ideal gas mixture; dimensionless standard-state conventions."],
+["Chemistry", "Degree of dissociation from density", "α = (d_initial/d_observed − 1)/(n−1)", "For A ⇌ products with total mole increase n; verify stoichiometry."],
+["Chemistry", "Ostwald dilution law", "K = Cα²/(1−α)", "Weak 1:1 electrolyte; ideal dilute solution."],
+["Chemistry", "Solubility of AB salt", "K_sp = s²", "AB ⇌ A⁺ + B⁻ in pure water."],
+["Chemistry", "Solubility of AB₂ salt", "K_sp = 4s³", "AB₂ ⇌ A²⁺ + 2B⁻ in pure water."],
+["Chemistry", "Common-ion effect", "Solubility decreases on adding a common ion", "Qualitative; apply Ksp mass-action expression."],
+["Chemistry", "pH of strong acid", "pH ≈ −log C", "Monoprotic strong acid; sufficiently dilute but not ultra-dilute."],
+["Chemistry", "pH of strong base", "pOH ≈ −log C; pH = pK_w−pOH", "At 25 °C, pK_w≈14; account for stoichiometry."],
+["Chemistry", "Buffer capacity concept", "β = dB/d(pH)", "B is strong base added per litre; differential definition."],
+["Chemistry", "Hydrolysis constant (salt of weak acid and strong base)", "K_h = K_w/K_a", "At a fixed temperature."],
+["Chemistry", "Hydrolysis constant (weak acid and weak base salt)", "K_h = K_w/(K_aK_b)", "Ideal dilute solution."],
+["Chemistry", "Faraday's first law", "m = MIt/(nF)", "Electrolysis; n electrons per ion."],
+["Chemistry", "Cell emf and equilibrium", "E° = (RT/nF) ln K", "At equilibrium relation; use consistent standard states."],
+["Chemistry", "Conductance and resistance", "G = 1/R", "Conductance in siemens."],
+["Chemistry", "Degree of dissociation from molar conductivity", "α = Λ_m/Λ_m°", "Weak electrolyte in dilute solution."],
+["Chemistry", "Half-life (first order)", "t₁/₂ = 0.693/k", "Independent of initial concentration."],
+["Chemistry", "Half-life (nth order)", "t₁/₂ ∝ [A]₀^(1−n)", "For order n ≠ 1; proportionality depends on rate-law convention."],
+["Chemistry", "Arrhenius plot", "slope of ln k vs 1/T = −E_a/R", "Use natural logarithm."],
+["Chemistry", "Pseudo-first-order rate", "rate = k'[A]", "One reactant is in large excess; k' is constant."],
+["Chemistry", "Photon wavenumber", "ṽ = 1/λ", "Use λ in cm for cm⁻¹."],
+["Chemistry", "Bohr orbit radius", "r_n = 0.529 n²/Z Å", "Hydrogen-like species."],
+["Chemistry", "Bohr velocity", "v_n = 2.18×10⁶ Z/n m s⁻¹", "Hydrogen-like species."],
+["Chemistry", "Uncertainty principle", "ΔxΔp ≥ h/(4π)", "One-dimensional position-momentum uncertainty."],
+["Chemistry", "Maximum electrons in shell", "N_max = 2n²", "Principal quantum number n."],
+["Chemistry", "Number of orbitals in shell", "N_orbitals = n²", "All subshells in shell n."],
+["Chemistry", "Number of orbitals in subshell", "2l+1", "Azimuthal quantum number l."],
+["Chemistry", "Maximum subshell electrons", "2(2l+1)", "s, p, d, f capacities are 2, 6, 10, 14."],
+["Chemistry", "Spin-only magnetic moment", "μ = √[n(n+2)] BM", "n unpaired electrons; spin-only approximation."],
+["Chemistry", "Crystal field splitting (octahedral) ", "Δ_o = 10Dq", "Octahedral crystal field; notation convention."],
+["Chemistry", "Magnetic moment from susceptibility", "μ_eff = 2.828√(χ_M T) BM", "CGS convention; χ_M molar susceptibility."],
+["Chemistry", "Mole fraction and partial pressure", "P_i = x_iP_total", "Ideal gas mixture; Dalton's law."],
+["Chemistry", "Henry's law", "p = K_H x", "Gas dissolved in liquid; convention for K_H stated by source."],
+["Chemistry", "Osmotic pressure molar mass", "M = wRT/(πV)", "Dilute solution; w solute mass and V solution volume."],
+["Mathematics", "Distance formula (2D)", "d = √[(x₂−x₁)²+(y₂−y₁)²]", "Euclidean distance."],
+["Mathematics", "Section formula (internal)", "((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n))", "Point divides segment in ratio m:n."],
+["Mathematics", "Area of triangle (coordinates)", "Δ = ½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|", "Absolute value gives area."],
+["Mathematics", "Pair of straight lines through origin", "ax²+2hxy+by²=0", "Combined equation; slopes satisfy bm²+2hm+a=0."],
+["Mathematics", "Angle between two lines", "tan θ = |(m₁−m₂)/(1+m₁m₂)|", "For finite slopes; handle perpendicular case separately."],
+["Mathematics", "Distance point to line", "d = |ax₁+by₁+c|/√(a²+b²)", "Line ax+by+c=0."],
+["Mathematics", "Circle tangent length", "PT² = PA·PB", "Power of a point; secant through P."],
+["Mathematics", "Chord length", "L = 2r sin θ", "θ is half the central angle subtended by the chord."],
+["Mathematics", "Parabola focus-directrix definition", "distance to focus = distance to directrix", "Geometric definition; derive standard forms from it."],
+["Mathematics", "Ellipse eccentricity", "e = c/a = √(1−b²/a²)", "Major axis along x; a≥b."],
+["Mathematics", "Hyperbola eccentricity", "e = c/a = √(1+b²/a²)", "Transverse axis along x."],
+["Mathematics", "Conic latus rectum (parabola)", "length = 4a", "For y²=4ax."],
+["Mathematics", "Conic latus rectum (ellipse)", "length = 2b²/a", "Major axis along x."],
+["Mathematics", "Conic latus rectum (hyperbola)", "length = 2b²/a", "Transverse axis along x."],
+["Mathematics", "Vector projection scalar", "comp_b(a) = (a·b)/|b|", "Projection of a on b."],
+["Mathematics", "Vector projection vector", "proj_b(a) = [(a·b)/|b|²]b", "Vector projection."],
+["Mathematics", "Area of parallelogram", "|a×b|", "Two adjacent side vectors."],
+["Mathematics", "Volume of tetrahedron", "|a·(b×c)|/6", "Three coterminous edge vectors."],
+["Mathematics", "Angle between two planes", "cos θ = |n₁·n₂|/(|n₁||n₂|)", "n₁,n₂ are plane normals; acute angle."],
+["Mathematics", "Distance between parallel planes", "|d₁−d₂|/√(a²+b²+c²)", "Planes ax+by+cz+d₁=0 and ax+by+cz+d₂=0."],
+["Mathematics", "Geometric progression nth term", "a_n = ar^(n−1)", "First term a and common ratio r."],
+["Mathematics", "Sum of first n cubes", "Σk³ = [n(n+1)/2]²", "k=1 to n."],
+["Mathematics", "Arithmetic-geometric series", "Σ_{k=1}^n kr^(k−1) = [1−(n+1)r^n+nr^(n+1)]/(1−r)²", "For r ≠ 1."],
+["Mathematics", "Exponential limit", "lim_{x→0}(1+x)^(1/x)=e", "Standard limit."],
+["Mathematics", "Trigonometric limit", "lim_{x→0} sin x/x = 1", "x in radians."],
+["Mathematics", "Derivative of composite function", "d[f(g(x))]/dx = f'(g(x))g'(x)", "Chain rule."],
+["Mathematics", "Derivative of product", "(uv)' = u'v+uv'", "Product rule."],
+["Mathematics", "Derivative of quotient", "(u/v)' = (u'v−uv')/v²", "v ≠ 0."],
+["Mathematics", "Derivative of tan inverse", "d(tan⁻¹x)/dx = 1/(1+x²)", "Real x."],
+["Mathematics", "Derivative of sin inverse", "d(sin⁻¹x)/dx = 1/√(1−x²)", "For |x|<1."],
+["Mathematics", "Derivative of log_a x", "d(log_a x)/dx = 1/(x ln a)", "x>0, a>0, a≠1."],
+["Mathematics", "Taylor expansion", "f(x+h)=Σ f⁽ⁿ⁾(x)hⁿ/n!", "Where the Taylor series converges to f."],
+["Mathematics", "Maclaurin expansion of eˣ", "eˣ = 1+x+x²/2!+x³/3!+…", "All real x."],
+["Mathematics", "Maclaurin expansion of sin x", "sin x = x−x³/3!+x⁵/5!−…", "x in radians."],
+["Mathematics", "Maclaurin expansion of cos x", "cos x = 1−x²/2!+x⁴/4!−…", "x in radians."],
+["Mathematics", "Integration of sin ax", "∫sin(ax)dx = −cos(ax)/a + C", "a ≠ 0."],
+["Mathematics", "Integration of cos ax", "∫cos(ax)dx = sin(ax)/a + C", "a ≠ 0."],
+["Mathematics", "Integration of e^(ax)", "∫e^(ax)dx = e^(ax)/a + C", "a ≠ 0."],
+["Mathematics", "Integration of 1/(a²+x²)", "∫dx/(a²+x²) = (1/a)tan⁻¹(x/a)+C", "a>0."],
+["Mathematics", "Integration of 1/√(a²−x²)", "∫dx/√(a²−x²)=sin⁻¹(x/a)+C", "a>0; |x|<a."],
+["Mathematics", "Integration by parts (definite)", "∫ₐᵇu dv = [uv]ₐᵇ−∫ₐᵇv du", "Evaluate boundary term."],
+["Mathematics", "Fundamental theorem of calculus", "d/dx ∫ₐˣ f(t)dt = f(x)", "For continuous f."],
+["Mathematics", "Area between curves", "A = ∫ₐᵇ |f(x)−g(x)|dx", "Split at intersections if upper/lower curve changes."],
+["Mathematics", "First-order linear differential equation", "dy/dx + Py = Q", "Integrating factor IF = e^(∫Pdx)."],
+["Mathematics", "Solution using integrating factor", "y·IF = ∫Q·IF dx + C", "For dy/dx+Py=Q."],
+["Mathematics", "Determinant of 3×3 matrix", "|A| = a(ei−fh)−b(di−fg)+c(dh−eg)", "For rows (a,b,c),(d,e,f),(g,h,i)."],
+["Mathematics", "Inverse of a matrix", "A⁻¹ = adj(A)/|A|", "Only if |A| ≠ 0."],
+["Mathematics", "Cramer's rule", "xᵢ = Δᵢ/Δ", "For a unique solution when Δ ≠ 0."],
+["Mathematics", "De Moivre trigonometric expansion", "(cosθ+i sinθ)^n = cos nθ+i sin nθ", "Integer n."],
+["Mathematics", "Argument of complex number", "arg(x+iy)=atan2(y,x)", "Choose correct quadrant; principal argument convention."],
+["Mathematics", "Locus circle in complex plane", "|z−z₀|=r", "Circle centre z₀ and radius r."],
+["Mathematics", "AM-GM inequality", "(a₁+…+aₙ)/n ≥ (a₁…aₙ)^(1/n)", "For non-negative real numbers."],
+["Mathematics", "Probability of independent events", "P(A∩B)=P(A)P(B)", "Only when A and B are independent."],
+["Mathematics", "Binomial variance", "Var(X)=npq", "X~Binomial(n,p), q=1−p."],
+["Mathematics", "Binomial mean", "E(X)=np", "X~Binomial(n,p)."],
+["Mathematics", "Standard deviation", "σ = √Var(X)", "Population / probability distribution."],
+["Mathematics", "Number of onto functions", "n! S(m,n)", "From an m-element set onto an n-element set; S(m,n) Stirling number of second kind."]
 ];
-function formulaChapter(f){const t=(f[1]+" "+f[3]).toLowerCase();const rules={Physics:[["Units & Measurements",/dimension|unit|error|significant/],["Kinematics",/kinematic|displacement|velocity|acceleration|projectile/],["Laws of Motion",/newton|friction|impulse|momentum|banked road/],["Work, Energy & Power",/work|energy|power|collision/],["Rotational Motion",/rotation|torque|angular|rolling|moment of inertia|axis theorem/],["Gravitation",/gravitation|escape|orbital|satellite|kepler/],["Properties of Solids & Liquids",/bernoulli|continuity|capillary|surface tension|viscosity|elastic|fluid/],["Thermal Physics",/heat|thermal|gas|carnot|adiabatic|rms speed|conduction|thermodynamic/],["Oscillations & Waves",/shm|oscillat|wave|sound|spring/],["Electrostatics & Capacitance",/electric field|coulomb|capacitance|gauss|potential/],["Current Electricity",/ohm|resist|drift|kirchhoff|electrical power/],["Magnetism",/magnetic|cyclotron|biot|ampere|lorentz/],["EMI & AC",/induced|faraday|lenz|impedance|alternating|ac /],["Optics",/lens|mirror|optical|fringe|interference|diffraction|young double/],["Modern Physics",/photoelectric|nuclear|radioactive|de broglie|bohr|semiconductor|binding/]],Chemistry:[["Some Basic Concepts & Stoichiometry",/mole|particle|molarity|molality|mole fraction|concentration/],["Atomic Structure",/bohr|de broglie|quantum|rydberg|atomic structure/],["Chemical Bonding",/bond|formal charge|hybrid|dipole|molecular orbital/],["Chemical Thermodynamics",/gibbs|enthalpy|entropy|thermochem|hess/],["Solutions",/raoult|boiling|freezing|osmotic|colligative/],["Equilibrium",/equilibrium|le chatelier|reaction quotient|gibbs energy and equilibrium/],["Ionic Equilibrium",/ph|poh|buffer|ka|kb|solubility product/],["Redox & Electrochemistry",/nernst|electrode|electrochem|cell potential|faraday/],["Chemical Kinetics",/rate|half-life|arrhenius|activation energy/],["Periodic Table & Inorganic Chemistry",/oxidation|periodic|electronegativity|electron affinity/]],Mathematics:[["Sets, Relations & Functions",/set|relation|function|inverse function/],["Complex Numbers & Quadratics",/complex|de moivre|roots of unity|quadratic|roots and coefficients/],["Matrices & Determinants",/matrix|determinant/],["Permutations & Combinations",/permutation|combination|factorial|counting/],["Binomial Theorem",/binomial/],["Sequences & Series",/progression|series|sum of first|sum of squares|sum of cubes/],["Limits, Continuity & Differentiability",/limit|continuity|derivative|d\(|differenti|tangent|slope/],["Integral Calculus",/integral|integration|area under|definite/],["Differential Equations",/differential equation/],["Coordinate Geometry",/line|circle|parabola|ellipse|hyperbola|distance formula|slope/],["3D Geometry",/3d|direction cosine|plane equation|symmetric form/],["Vectors",/vector|dot product|cross product|scalar triple/],["Probability & Statistics",/probability|bayes|variance|mean|expectation/]]};for(const [name,re] of rules[f[0]]||[])if(re.test(t))return name;return "General / Mixed"}
+function formulaChapter(f){const t=(f[1]+" "+f[3]).toLowerCase();const rules={Physics:[["Units & Measurements",/dimension|unit|error|significant/],["Kinematics",/kinematic|displacement|velocity|acceleration|projectile/],["Laws of Motion",/newton|friction|impulse|momentum|banked road|coefficient of restitution|relative velocity/], ["Kinematics",/projectile|centripetal|average velocity/], ["Work, Energy & Power",/spring potential|potential energy|power|centre of mass|collision/], ["Rotational Motion",/angular kinematics|angular displacement|angular velocity relation|rotational work|rotational power|rolling kinetic/], ["Properties of Solids & Liquids",/stress|young.s modulus|surface tension|excess pressure|terminal speed/], ["Thermal Physics",/equation of state|kinetic theory|rms speed|mean translational|first law|isothermal work|mayer|adiabatic temperature|gas density|dalton|graham|most probable|average speed|compressibility|van der waals|critical temperature/], ["Oscillations & Waves",/simple harmonic|shm|spring period|pendulum period|string wave|beat frequency|doppler/], ["Electrostatics & Capacitance",/coulomb|point charge|electric dipole|gauss law|parallel plate|capacitor|dipole torque|dipole potential/], ["Current Electricity",/drift current|resistance of wire|temperature dependence|resistors|wheatstone|electrical power/], ["Magnetism",/magnetic force|charged particle orbit|cyclotron|circular loop|solenoid|force per unit length|magnetic dipole/], ["EMI & AC",/magnetic flux|inductor energy|inductive reactance|capacitive reactance|resonance|transformer/], ["Optics",/lens maker|thin lens|spherical mirror|magnification|prism|critical angle|single-slit|diffraction grating/], ["Modern Physics",/relativistic|mass-energy|radioactive|nuclear binding|de broglie|photon momentum|logic gate/],["Work, Energy & Power",/work|energy|power|collision/],["Rotational Motion",/rotation|torque|angular|rolling|moment of inertia|axis theorem/],["Gravitation",/gravitation|escape|orbital|satellite|kepler/],["Properties of Solids & Liquids",/bernoulli|continuity|capillary|surface tension|viscosity|elastic|fluid/],["Thermal Physics",/heat|thermal|gas|carnot|adiabatic|rms speed|conduction|thermodynamic/],["Oscillations & Waves",/shm|oscillat|wave|sound|spring/],["Electrostatics & Capacitance",/electric field|coulomb|capacitance|gauss|potential/],["Current Electricity",/ohm|resist|drift|kirchhoff|electrical power/],["Magnetism",/magnetic|cyclotron|biot|ampere|lorentz/],["EMI & AC",/induced|faraday|lenz|impedance|alternating|ac /],["Optics",/lens|mirror|optical|fringe|interference|diffraction|young double/],["Modern Physics",/photoelectric|nuclear|radioactive|de broglie|bohr|semiconductor|binding/]],Chemistry:[["Some Basic Concepts & Stoichiometry",/mole|particle|molarity|molality|mole fraction|concentration|limiting reagent|equivalent mass|empirical formula|normality|yield/], ["States of Matter",/ideal gas density|graham|most probable speed|average speed|compressibility|van der waals|critical temperature|partial pressure|henry.s law/], ["Chemical Thermodynamics",/first law|expansion work|entropy|gibbs energy|enthalpy/], ["Equilibrium",/kp|kx|degree of dissociation|common-ion|reaction quotient|equilibrium constant/], ["Ionic Equilibrium",/solubility|strong acid|strong base|buffer capacity|hydrolysis|ostwald|ph of|poh/], ["Redox & Electrochemistry",/faraday|cell emf|conductance|molar conductivity|nernst|electrolysis/], ["Chemical Kinetics",/half-life|arrhenius|pseudo-first|integrated rate/], ["Atomic Structure",/uncertainty|maximum electrons|number of orbitals|subshell|spin-only|bohr|photon|wavenumber/], ["Chemical Bonding",/crystal field|magnetic moment|bond order|formal charge/], ["Solutions",/osmotic|molar mass|raoult|colligative|henry/],["Atomic Structure",/bohr|de broglie|quantum|rydberg|atomic structure/],["Chemical Bonding",/bond|formal charge|hybrid|dipole|molecular orbital/],["Chemical Thermodynamics",/gibbs|enthalpy|entropy|thermochem|hess/],["Solutions",/raoult|boiling|freezing|osmotic|colligative/],["Equilibrium",/equilibrium|le chatelier|reaction quotient|gibbs energy and equilibrium/],["Ionic Equilibrium",/ph|poh|buffer|ka|kb|solubility product/],["Redox & Electrochemistry",/nernst|electrode|electrochem|cell potential|faraday/],["Chemical Kinetics",/rate|half-life|arrhenius|activation energy/],["Periodic Table & Inorganic Chemistry",/oxidation|periodic|electronegativity|electron affinity/]],Mathematics:[["Sets, Relations & Functions",/set|relation|function|inverse function/],["Complex Numbers & Quadratics",/complex|de moivre|roots of unity|quadratic|roots and coefficients/],["Matrices & Determinants",/matrix|determinant/],["Permutations & Combinations",/permutation|combination|factorial|counting/],["Binomial Theorem",/binomial/],["Sequences & Series",/progression|series|sum of first|sum of squares|sum of cubes/],["Limits, Continuity & Differentiability",/limit|continuity|derivative|d\(|differenti|tangent|slope/],["Integral Calculus",/integral|integration|area under|definite/],["Differential Equations",/differential equation/],["Coordinate Geometry",/line|circle|parabola|ellipse|hyperbola|distance formula|slope|section formula|area of triangle|pair of straight|distance point|chord|latus rectum|eccentricity/], ["Vectors",/projection|parallelogram|tetrahedron|vector/], ["3D Geometry",/angle between two planes|parallel planes|plane equation|symmetric form|direction cosine/], ["Sequences & Series",/geometric progression|arithmetic-geometric/], ["Limits, Continuity & Differentiability",/exponential limit|trigonometric limit|derivative|taylor|maclaurin/], ["Integral Calculus",/integration|fundamental theorem|area between curves|definite integral/], ["Differential Equations",/differential equation|integrating factor/], ["Matrices & Determinants",/determinant|inverse of a matrix|cramer/], ["Complex Numbers & Quadratics",/complex|de moivre|argument|locus circle/], ["Probability & Statistics",/probability|binomial|variance|standard deviation|onto functions/],["3D Geometry",/3d|direction cosine|plane equation|symmetric form/],["Vectors",/vector|dot product|cross product|scalar triple/],["Probability & Statistics",/probability|bayes|variance|mean|expectation/]]};for(const [name,re] of rules[f[0]]||[])if(re.test(t))return name;return "General / Mixed"}
 function initFormulaChapters(){const sel=$("#formulaChapter");const names=[...new Set(formulas.map(formulaChapter))].sort();sel.innerHTML='<option value="All">All chapters</option>'+names.map(x=>`<option>${x}</option>`).join("")}
 function renderFormulas(){const q=$("#formulaSearch").value.toLowerCase(),sub=$("#formulaSubject").value,chapter=$("#formulaChapter").value;const arr=formulas.filter(f=>(sub==="All"||f[0]===sub)&&(chapter==="All"||formulaChapter(f)===chapter)&&f.join(" ").toLowerCase().includes(q));$("#formulaList").innerHTML=arr.map(f=>`<article class="formula"><div class="row between"><b>${f[1]}</b><span class="muted" style="font-size:11px">${f[0]} · ${formulaChapter(f)}</span></div><div class="eq">${f[2]}</div><div class="muted" style="font-size:12px">${f[3]}</div></article>`).join("")||'<div class="notice">No matching formulas found.</div>'}
 initFormulaChapters();$("#formulaSearch").oninput=renderFormulas;$("#formulaSubject").onchange=renderFormulas;$("#formulaChapter").onchange=renderFormulas;renderFormulas();
 
-// Analytics
-function renderAnalytics(){refreshStats();const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({key:dayKey(d),label:d.toLocaleDateString(undefined,{weekday:"short"}),m:minsFor(dayKey(d))})}const max=Math.max(1,...days.map(d=>d.m));$("#weeklyBars").innerHTML=days.map(d=>`<div class="bar-row"><span>${d.label}</span><div class="bar"><i style="width:${Math.min(100,d.m/max*100)}%"></i></div><b>${fmtMins(d.m)}</b></div>`).join("")}
-renderAnalytics();
 
 // Backup
-async function makeBackup(){const pad=await dbGet("roughPad");let padData=null;if(pad)padData=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(pad)});return {format:"jee-os-backup",version:1,createdAt:new Date().toISOString(),sessions,theme:localStorage.getItem("jee-theme")||"system",roughPad:padData}}
+async function makeBackup(){const pad=await dbGet("roughPad");let padData=null;if(pad)padData=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(pad)});return {format:"jee-os-backup",version:2,createdAt:new Date().toISOString(),theme:localStorage.getItem("jee-theme")||"system",roughPad:padData}}
 function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $("#backupExport").onclick=async()=>download("jee-os-backup.json",JSON.stringify(await makeBackup()),"application/json");
-$("#backupImport").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=="jee-os-backup")throw Error("Not a JEE OS backup");sessions=Array.isArray(d.sessions)?d.sessions:[];saveSessions();if(d.theme)applyTheme(d.theme);if(d.roughPad){const blob=await (await fetch(d.roughPad)).blob();await dbSet("roughPad",blob);const img=new Image(),u=URL.createObjectURL(blob);img.onload=()=>{ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(u)};img.src=u}alert("Backup restored.")}catch(err){alert("Could not restore backup: "+err.message)}e.target.value=""};
-$("#clearData").onclick=async()=>{if(confirm("This permanently clears local study statistics, rough pad and app data. Continue?")){await dbDelAll();sessions=[];saveSessions();ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);await savePad();alert("Local app data cleared.")}};
-
-// GitHub sync — token kept only in runtime memory
-let ghToken="",ghConnected=false,syncTimer=null,lastSyncAt=0;
-const ghConfigKey="jee-gh-config";
-function getGhConfig(){return {owner:$("#ghOwner").value.trim(),repo:$("#ghRepo").value.trim(),branch:$("#ghBranch").value.trim()||"main",path:$("#ghPath").value.trim()||"jee-os-data.json"}}
-function saveGhConfig(){localStorage.setItem(ghConfigKey,JSON.stringify(getGhConfig()))}
-try{const c=JSON.parse(localStorage.getItem(ghConfigKey)||"{}");$("#ghOwner").value=c.owner||"";$("#ghRepo").value=c.repo||"";$("#ghBranch").value=c.branch||"main";$("#ghPath").value=c.path||"jee-os-data.json"}catch{}
-function syncStatus(s,kind=""){const el=$("#syncStatus");el.textContent=s;el.className="status "+kind}
-async function collectSyncData(){return {format:"jee-os-sync",version:1,updatedAt:localStorage.getItem("jee-local-updated")||new Date(0).toISOString(),sessions,theme:localStorage.getItem("jee-theme")||"system",roughPad:await makeBackup().then(x=>x.roughPad)}}
-async function githubRequest(method,url,body){const r=await fetch(url,{method,headers:{"Authorization":"Bearer "+ghToken,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.message||`GitHub API error ${r.status}`);return data}
-async function doSync(){if(!ghConnected||!ghToken)return;const c=getGhConfig();if(!c.owner||!c.repo)return;syncStatus("Syncing…");try{const base=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${c.path.split("/").map(encodeURIComponent).join("/")}`;let existing=null;try{existing=await githubRequest("GET",base+`?ref=${encodeURIComponent(c.branch)}`)}catch(e){if(!String(e.message).includes("Not Found"))throw e}let localUpdated=localStorage.getItem("jee-local-updated")||new Date(0).toISOString();let remote=null;if(existing?.content){try{remote=JSON.parse(decodeURIComponent(escape(atob(existing.content.replace(/\\n/g,"")))))}catch{throw Error("The remote data file is not valid JEE OS data")}}if(remote?.format==="jee-os-sync"){const merged=new Map();[...(remote.sessions||[]),...sessions].forEach(x=>merged.set(`${x.day}|${x.at||0}|${x.seconds}`,x));sessions=[...merged.values()].sort((a,b)=>(a.at||0)-(b.at||0));localStorage.setItem("jee-sessions",JSON.stringify(sessions));if(Date.parse(remote.updatedAt||0)>Date.parse(localUpdated)){if(remote.theme)applyTheme(remote.theme);if(remote.roughPad){const blob=await (await fetch(remote.roughPad)).blob();await dbSet("roughPad",blob);const url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url)};img.src=url}localUpdated=remote.updatedAt;localStorage.setItem("jee-local-updated",localUpdated)}refreshStats()}const data=await collectSyncData();data.updatedAt=new Date(Math.max(Date.parse(data.updatedAt)||0,Date.parse(remote?.updatedAt||0)||0,Date.now())).toISOString();localStorage.setItem("jee-local-updated",data.updatedAt);const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))));const body={message:"JEE OS automatic sync",content:encoded,branch:c.branch};if(existing?.sha)body.sha=existing.sha;await githubRequest("PUT",base,body);lastSyncAt=Date.now();syncStatus("Synced just now","good")}catch(e){syncStatus("Sync failed: "+e.message,"bad")}}
-function scheduleSync(){if(!ghConnected)return;clearTimeout(syncTimer);syncTimer=setTimeout(doSync,2500)}
-$("#connectGithub").onclick=async()=>{const c=getGhConfig(),token=$("#ghToken").value.trim();if(!c.owner||!c.repo||!token){alert("Enter the repository owner, repository name and token.");return}ghToken=token;saveGhConfig();try{const r=await githubRequest("GET",`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`);if(r.private!==true){if(!confirm("This repository is public. Continue anyway? A private repository is strongly recommended.")){ghToken="";return}}ghConnected=true;$("#ghToken").value="";syncStatus("Connected · auto-sync enabled","good");await doSync()}catch(e){ghToken="";ghConnected=false;syncStatus("Connection failed","bad");alert("GitHub connection failed: "+e.message)}};
-$("#syncNow").onclick=()=>doSync();$("#disconnectGithub").onclick=()=>{ghConnected=false;ghToken="";clearTimeout(syncTimer);syncStatus("Disconnected");$("#ghToken").value=""};
-window.addEventListener("online",()=>{if(ghConnected)doSync();$("#offlineState").textContent="Online"});window.addEventListener("offline",()=>{$("#offlineState").textContent="Offline — local tools available"});$("#offlineState").textContent=navigator.onLine?"Online":"Offline — local tools available";
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ghConnected&&Date.now()-lastSyncAt>30000)doSync()});
+$("#backupImport").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=="jee-os-backup")throw Error("Not a JEE OS backup");if(d.theme)applyTheme(d.theme);if(d.roughPad){const blob=await (await fetch(d.roughPad)).blob();await dbSet("roughPad",blob);const img=new Image(),u=URL.createObjectURL(blob);img.onload=()=>{ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(u)};img.src=u}alert("Backup restored.")}catch(err){alert("Could not restore backup: "+err.message)}e.target.value=""};
+$("#clearData").onclick=async()=>{if(confirm("This clears the locally saved Rough Pad. Continue?")){await dbDelAll();ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);await savePad();alert("Rough Pad data cleared.")}};
 
 // Settings modal
 $("#settingsBtn").addEventListener("contextmenu",e=>{e.preventDefault();$("#settingsModal").classList.add("open")});
